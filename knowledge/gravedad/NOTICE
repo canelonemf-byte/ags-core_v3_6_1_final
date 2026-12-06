@@ -4,7 +4,7 @@ Autor: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asisten
 
 Este directorio cita teoría publicada de terceros (métricas warp de Alcubierre y otros, trabajos de Jack Sarfatti). Esas ideas pertenecen a sus autores; aquí solo se citan y se clasifican por nivel de evidencia (E0-E6). No se redistribuye texto completo de terceros.
 
-DOI citados en registro_evidencia.json (verificación individual en Crossref: PENDIENTE DE VERIFICACIÓN salvo lo anotado en el propio registro):
+DOI citados en registro_evidencia.json (todos reverificados el 2026-11-12 en api.crossref.org y doi.org; ver el campo fuente_verificacion de cada entrada):
 - https://doi.org/10.1007/0-306-48052-2_43
 - https://doi.org/10.1007/bf00717445
 - https://doi.org/10.1088/0264-9381/11/5/001
@@ -16,3 +16,6 @@ DOI citados en registro_evidencia.json (verificación individual en Crossref: PE
 - https://doi.org/10.1088/1361-6382/ac0e47
 - https://doi.org/10.1103/PhysRevLett.116.061102
 - https://doi.org/10.12942/lrr-2014-4
+- https://doi.org/10.1103/PhysRevD.105.064038
+- arXiv:2511.18251 (preprint sin DOI)
+- https://doi.org/10.1038/s41586-021-04015-y (referencia de terceros de MEI-RIT)
