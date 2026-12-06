@@ -4,7 +4,7 @@
     "fecha": "2026-11-01",
     "autor": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
     "evidencia": "E0 FUSIÓN IA / E2_smoke_minimo AGsGPT+LoRA (pipeline; sin mejora medible); verificación stack E3_software",
-    "ultima_verificacion": "2026-11-01 20:14 Europe/Madrid"
+    "ultima_verificacion": "2026-11-06 18:45 Europe/Madrid"
   },
   "objetivo": "E1 a E2: experimento LoRA reproducible y medido",
   "datos_clave": [
@@ -26,7 +26,8 @@
     "test congelado 66 pares, sha256 0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5, verificado tras restauración 2026-10-21",
     "data/simulados.jsonl: 157 pares (recalculado 2026-10-26), sha256 691962b2f4f11fc654cfb593247b1f91305dc013f15e42958e48ded1a4d16d05; valor anterior (26 pares, 500668dd…) obsoleto",
     "fuga entre splits por documento: 0; simulados en splits: 0",
-    "smoke_lowmem (previo): 60 pasos, val loss 3.1711 a 2.8521; baseline 0.0% vs LoRA 0.0% LLP válido (n=20); calculado con el dataset anterior a excluir simulados"
+    "smoke_lowmem (previo): 60 pasos, val loss 3.1711 a 2.8521; baseline 0.0% vs LoRA 0.0% LLP válido (n=20); calculado con el dataset anterior a excluir simulados",
+    "2026-11-06 verificado en disco tras push c5d9c9f (ORÁCULO +40 pares): train 912 / val 217 / test 66 / simulados 163; sha256 train 6ba2644a… y val 3eb4eb24… coinciden con manifest.json; test 0937f06c…8ef5 intacto; preflight_7b sha256_ok y test_congelado_ok; UCS memory_decay 3402 memorias"
   ],
   "tareas": [
     "corregir fuente/proyecto de cero-a-amoniaco",
