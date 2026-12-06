@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "proyecto": "oraculo-mesoscopico",
+    "fecha": "2026-12-06T09:27:27+01:00",
+    "zona": "Europe/Madrid",
+    "autoria": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
+    "licencia": "MIT (código); CC BY 4.0 (este registro)",
+    "agente": "maestro_cuantico",
+    "script": "scripts/maestro_supervision.py",
+    "backend": "qiskit Statevector (simulación clásica, no hardware cuántico)",
+    "es_hardware_cuantico": false,
+    "evidencia": "E2_simulacion_propia",
+    "verificacion_software": "reproducible_misma_semilla",
+    "sha256_codigo": {
+      "app/shared/maestro_cuantico.py": "70f963c5cc459d699eafcaad05f22b4ff79aa636cec17babc3c426c24158510a",
+      "app/agents/maestro_cuantico_agent.py": "e5e475f21e00bcd4a692cb608e140637277ec5d52b091bd4e4fce7b738a96173",
+      "scripts/maestro_supervision.py": "11ac1a6539fb599055831d37ae97b7b3bec8efe65b3518f97db583797b2c5622"
+    }
+  },
+  "objetivo": "Verificar en cada supervisión que el optimizador compartido (VQE + simulated annealing) funciona y es reproducible con semilla fija, como optimizador de parámetros declarado para este proyecto (uso: annealing_exploracion_parametros).",
+  "datos_clave": {
+    "caso": "hamiltoniano_demo_2q",
+    "hamiltoniano": [
+      [
+        "ZI",
+        0.5
+      ],
+      [
+        "IZ",
+        0.5
+      ],
+      [
+        "XX",
+        0.3
+      ]
+    ],
+    "caso_nota": "hamiltoniano de demostración; no es un modelo físico del proyecto",
+    "semilla": 42,
+    "max_iter": 800,
+    "n_qubits": 2,
+    "energia_obtenida": -1.035156792680565,
+    "energia_referencia_exacta": -1.044030650891055,
+    "metodo_referencia": "diagonalización densa numpy.linalg.eigvalsh",
+    "energia_referencia_analitica": -1.044030650891055,
+    "error_abs": 0.008873858210490138,
+    "iteraciones": 183,
+    "parametros": {
+      "t[0]": 1.1223468475336216,
+      "t[1]": 1.931355488186011,
+      "t[2]": 2.1230726153423185,
+      "t[3]": 1.2099284432181503
+    },
+    "reproducible_semilla": true,
+    "corrida_2_energia": -1.035156792680565,
+    "corrida_2_iteraciones": 183
+  },
+  "tareas": [],
+  "riesgos": [
+    "simulación clásica statevector: no es hardware cuántico ni demuestra ventaja cuántica",
+    "el caso es el hamiltoniano demo de 2 qubits; falta un hamiltoniano o función de coste del proyecto con fuente verificable"
+  ],
+  "decisiones": [
+    "evidencia E2_simulacion_propia (simulación propia); verificacion_software reproducible_misma_semilla: dos corridas con la misma semilla dan resultado idéntico",
+    "no se marca como resultado del proyecto ni E4+"
+  ],
+  "proximo_paso": "Sustituir el hamiltoniano demo por una función de coste del proyecto cuando exista con fuente verificable (decisión de Lázaro)."
+}
