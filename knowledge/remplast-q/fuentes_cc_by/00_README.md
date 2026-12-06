@@ -1,4 +1,4 @@
-# REMPLAST-Q · paquete de documentación (v2.1 pública, 2026-10-20)
+# REMPLAST-Q · paquete de documentación (v2.2 pública, 2026-11-04 (auditoría antiplagio/copyright))
 
 ## meta
 - proyecto: REMPLAST-Q (detección y tratamiento de microplásticos, MPs)
@@ -9,8 +9,9 @@
 ## licencia_y_autorizacion
 - autoría: Lázaro López Paz, El Prat de Llobregat, Barcelona, España · ORCID 0000-0001-8601-1963 (https://orcid.org/0000-0001-8601-1963); elaborado con asistencia de inteligencia artificial
 - licencia: Creative Commons Atribución 4.0 Internacional (CC BY 4.0) – https://creativecommons.org/licenses/by/4.0/deed.es (libre uso, copia, adaptación y uso comercial citando la autoría)
-- autorización: El autor autoriza expresamente a cualquier grupo, entidad o persona a ejecutar el proyecto REMPLAST-Q, total o parcialmente, sin necesidad de su participación.
-- petición: Única petición (no es condición de la licencia): si se realiza el proyecto, comunicar los resultados obtenidos al autor.
+- autorización: El autor autoriza expresamente a cualquier empresa, laboratorio, grupo, entidad o persona a reproducir, adaptar y ejecutar el proyecto REMPLAST-Q, total o parcialmente, sin necesidad de su participación, supervisión ni autorización adicional.
+- petición: Única petición (no es condición de la licencia ni de la autorización de ejecución): si se realiza el proyecto, comunicar los resultados obtenidos al autor.
+- terceros: las normas UE/ES y las publicaciones citadas pertenecen a sus autores/editores; solo se citan. Este paquete no incluye figuras ni imágenes de terceros.
 
 ## estructura
 ```

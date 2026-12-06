@@ -1,5 +1,7 @@
 > Texto extraído automáticamente del PDF original «REMPLAST-Q_CONV-EDAR-001_RevA.pdf». Fórmulas, figuras y maquetación se han perdido; el original está en Drive: https://drive.google.com/file/d/1jJPdfTyJrY25faSH_jdzJAGR8NYsnTKz/view?usp=drivesdk
 
+> **Licencia y autoría del documento:** este modelo de convenio es obra original de Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA, y se publica bajo licencia CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). La cláusula 6 («Datos, propiedad intelectual y confidencialidad») es una estipulación contractual del modelo, aplicable entre las partes solo si firman un convenio basado en él (protege los datos de explotación de la EDAR); no restringe la licencia CC BY 4.0 del texto del modelo. No es asesoramiento jurídico.
+
 
 
 REMPLAST-Q  ·  Modelo de convenio de ensayo  ·  CONV-EDAR-001 Rev. A 1
