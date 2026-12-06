@@ -13,13 +13,21 @@
 #      ase==3.29.0 --no-deps (--target --upgrade para pylib) con el pip del Python base de venv_ms.
 #      Después verifica todo el RECORD por sha256 y `from ase.build import bulk`. En pylib comprueba
 #      que la lista de entradas de primer nivel no cambia.
-#   3. Comprueba que existen los entornos Python (no los recrea: para eso, recuperar_todo.sh).
+#   3. Comprueba el resto de paquetes de los entornos Python: al reemplazar el box se pierden las
+#      carpetas llamadas build/dist/out/coverage/target dentro de /workspace, y eso afecta también a
+#      paquetes instalados (p. ej. litellm/proxy/_experimental/out = interfaz web de LiteLLM; pip/_internal/
+#      operations/build). Para cada paquete cuyo RECORD lista ficheros bajo esas carpetas (ignorando
+#      __pycache__ y entradas "build/lib/..." de primer nivel, que algunos wheels declaran sin instalar)
+#      se comprueba que existen; si faltan, se reinstala solo ese paquete (--no-deps, misma versión) con uv
+#      o con el pip del Python base. Entornos: VENVS + EXTRA_VENVS (venv_oraculo, venv_cvib).
+#   4. Comprueba que existen los entornos Python (no los recrea: para eso, recuperar_todo.sh).
 # Salida: 0 todo bien; 1 si pip falla, la verificación falla o falta un entorno.
 # Uso: scripts/reparar_tras_reinicio.sh [--verificar]   (--verificar: solo comprueba, no cambia nada)
 set -uo pipefail
 
 REPO=/workspace/agsgpt/ags-core-v3.6
 VENVS=(/workspace/agsgpt/.venv /workspace/agsgpt/NNC/.venv /workspace/omniscience_cmat003/venv_ms)
+EXTRA_VENVS=(/workspace/.venv_oraculo /workspace/.venv_cvib)  # fuera del repo: solo se comprueban/reparan paquetes
 ASE_VER=3.29.0
 MS_PY=/workspace/omniscience_cmat003/venv_ms/bin/python
 MS_SP=/workspace/omniscience_cmat003/venv_ms/lib/python3.12/site-packages
@@ -114,7 +122,47 @@ else
   else log "ERROR: falta $PYLIB"; RC=1; fi
 fi
 
-# 3. entornos Python (solo comprobación; no se reinstala nada pesado)
+# 3. paquetes con ficheros en carpetas que se pierden al reemplazar el box (build/dist/out/coverage/target)
+paquetes_perdidos() {  # $1 = site-packages; imprime "dist==ver<TAB>faltan/total" por paquete con ficheros ausentes
+  python3 - "$1" <<'PY'
+import sys
+from pathlib import Path
+LOST = {"build", "dist", "out", "coverage", "target"}
+sp = Path(sys.argv[1])
+for rec in sorted(sp.glob("*.dist-info/RECORD")):
+    tot = miss = 0
+    for line in rec.read_text(errors="replace").splitlines():
+        p = line.rsplit(",", 2)[0]
+        parts = p.split("/")
+        if parts[0] == ".." or parts[0] in LOST or "__pycache__" in parts or not (set(parts[:-1]) & LOST):
+            continue
+        tot += 1
+        miss += not (sp / p).exists()
+    if miss:
+        name, _, ver = rec.parent.name[:-len(".dist-info")].rpartition("-")
+        print(f"{name}=={ver}\t{miss}/{tot}")
+PY
+}
+reinstalar_paquete() {  # $1 = venv, $2 = dist==ver
+  if command -v uv >/dev/null 2>&1; then uv pip install -q --python "$1/bin/python" --reinstall --no-deps "$2"
+  else "$PIP_PY" -m pip --python "$1/bin/python" install -q --disable-pip-version-check --force-reinstall --no-deps "$2"; fi
+}
+for v in "${VENVS[@]}" "${EXTRA_VENVS[@]}"; do
+  [ -x "$v/bin/python" ] || continue
+  for sp in "$v"/lib/python3*/site-packages; do
+    [ -d "$sp" ] || continue
+    while IFS=$'\t' read -r pk falta; do
+      [ -n "$pk" ] || continue
+      case "$pk" in ase==*) [ "$v" = /workspace/omniscience_cmat003/venv_ms ] && continue;; esac  # lo trata el paso 2
+      if [ "$MODO" = "--verificar" ]; then log "paquete $pk en $v: faltan $falta ficheros en build/dist/out/... (sin reparar: --verificar)"; RC=1
+      elif reinstalar_paquete "$v" "$pk" && [ -z "$(paquetes_perdidos "$sp" | grep -F "$pk")" ]; then
+        log "paquete $pk reinstalado en $v (faltaban $falta ficheros en build/dist/out/...)"
+      else log "ERROR: no pude reparar $pk en $v (faltan $falta)"; RC=1; fi
+    done < <(paquetes_perdidos "$sp")
+  done
+done
+
+# 4. entornos Python (solo comprobación; no se reinstala nada pesado)
 for v in "${VENVS[@]}"; do
   if [ -x "$v/bin/python" ] && "$v/bin/python" -c "import sys" 2>/dev/null; then log "venv ok: $v"
   else log "FALTA venv: $v (recrear con scripts/recuperar_todo.sh --solo-venvs)"; RC=1; fi

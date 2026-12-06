@@ -11,7 +11,7 @@ Autoría: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asis
 
 ## A2. Arranque tras reiniciar el box
 - En este box no se puede registrar un `@reboot`: PID 1 es `tini`, no hay demonio cron ni systemd activo, y las shells de los agentes no leen `.bashrc`.
-- `scripts/arranque_box.sh` hace ese papel. Si el autopilot está vivo no hace nada. Si no lo está, lanza `recuperar_todo.sh --solo-servicios`, o el script completo si faltan los entornos. Usa un flock para no lanzar dos recuperaciones a la vez y respeta `data/STOP`.
+- `scripts/arranque_box.sh` hace ese papel. Primero ejecuta `scripts/reparar_tras_reinicio.sh` (restaura ficheros de git borrados, `ase/build` y paquetes de los venv cuyos ficheros viven en carpetas `build`/`dist`/`out`/`coverage`/`target`, que se pierden al reemplazar el box). Si el autopilot está vivo no hace nada más. Si no lo está, lanza `recuperar_todo.sh --solo-servicios`, o el script completo si faltan los entornos. Usa un flock para no lanzar dos recuperaciones a la vez y respeta `data/STOP`.
 - Hay que lanzarlo desde algún disparador: una routine de Grok Bot, la primera orden tras un reinicio o a mano. Una vez arriba, el autopilot mantiene los servicios (A1).
 
 ## A4. Ciclo semanal de matriz
@@ -21,3 +21,8 @@ Autoría: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asis
 - Se guarda en `/home/box/.secrets/litellm.env` (chmod 600), nunca en el repositorio ni en el código.
 - `scripts/start_litellm.sh` y `scripts/recuperar_todo.sh` la cargan de ese archivo. Sin archivo y sin variable de entorno, LiteLLM no arranca (ya no hay valor por defecto).
 - Los clientes de AGs-Core (`app/config.py`) también leen ese archivo. La matriz lo hace igual en `app/ia.py`.
+
+## A3. Qué se pierde al reemplazar el box (revisión 6-12-2026)
+- Se pierden las carpetas llamadas `build`, `dist`, `out`, `coverage` y `target` bajo `/workspace`, las cachés con nombre de punto (p. ej. `.cache`, `.next`) y `/workspace/browser-cdp` y `/workspace/screenshots`.
+- Rutas con contenido real afectadas: `knowledge/omniscience/C-VIB-004/out/` (35 ficheros en git) y `knowledge/omniscience/C-VIB-005/out/` (29 ficheros en git): 64 ficheros, restaurados con `git checkout HEAD`; `ase/build` en `omniscience_cmat003/venv_ms` y en `omniscience_cvib004/pylib`; `litellm/proxy/_experimental/out` (interfaz web de LiteLLM) en `.venv`; `pip/_internal/operations/build` en `/workspace/.venv_oraculo` y `/workspace/.venv_cvib`.
+- Lo que solo existe en esas carpetas y no está en git no se puede recuperar: no guardes allí resultados nuevos sin commitearlos.
