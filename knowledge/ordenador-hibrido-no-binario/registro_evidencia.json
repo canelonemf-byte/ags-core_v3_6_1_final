@@ -24,7 +24,20 @@
    "E3": 2,
    "E4": 7
   },
-  "nota_ciclo_2026_11_02": "Novedades desde ciclo 2026-10-30 09:37: (1) repo Atlas0 PR #1 fusionado 2026-10-30 22:53 UTC+1 (c45dc21): CI añadido y en success, README honesto E1, Makefile corregido → ev_30; ev_12 superado; ev_11 anotado. (2) local: maestro_cuantico.yaml (commit 5186f96, 2026-11-01) declara optimizador compartido qiskit_statevector + annealing clásico, es_hardware_cuantico false, sin ventaja cuántica; sin salidas archivadas → no crea entrada. Cambios 10-30 12:5x ya registrados en ciclo 10-30. Sin experimentos: E5–E6 vacíos."
+  "nota_ciclo_2026_11_02": "Novedades desde ciclo 2026-10-30 09:37: (1) repo Atlas0 PR #1 fusionado 2026-10-30 22:53 UTC+1 (c45dc21): CI añadido y en success, README honesto E1, Makefile corregido → ev_30; ev_12 superado; ev_11 anotado. (2) local: maestro_cuantico.yaml (commit 5186f96, 2026-11-01) declara optimizador compartido qiskit_statevector + annealing clásico, es_hardware_cuantico false, sin ventaja cuántica; sin salidas archivadas → no crea entrada. Cambios 10-30 12:5x ya registrados en ciclo 10-30. Sin experimentos: E5–E6 vacíos.",
+  "nota_ciclo_2026_11_05": "Novedades desde ciclo 2026-11-04 09:38: local sin cambios de contenido (solo __pycache__ de sim); repo Atlas0 main sigue en c45dc21 sin commits nuevos; abiertos PR #2 (alineación documental ORDENADOR HÍBRIDO, simulación E2 copiada, no experimento) y PR #3 (3 hitos Fase 2 done:true->false con PENDIENTE DE VERIFICACIÓN), ambos sin fusionar, check py_compile pass → ev_31. Sin experimentos: E5–E6 vacíos.",
+  "nota_ciclo_2026_11_06": "sin_cambios desde ciclo 2026-11-05 09:36: local sin cambios de contenido; repo Atlas0 main sigue en c45dc21; PR #2 y #3 siguen abiertos sin fusionar (sin commits ni updates nuevos). Sin experimentos: E5–E6 vacíos. Recuento E0–E4 sin cambios.",
+  "nota_ciclo_2026_11_10": "sin_cambios desde ciclo 2026-11-06: local sin commits ni archivos modificados en la carpeta; repo Atlas0 main sigue en c45dc21; PR #2 y #3 abiertos sin actividad nueva. Sin experimentos: E5–E6 vacíos. Recuento E0–E4 sin cambios.",
+  "nota_ciclo_2026_11_11": "sin_cambios desde ciclo 2026-11-10: local sin archivos modificados; repo Atlas0 main sigue en c45dc21; PR #2 y #3 abiertos sin actividad (última 2026-11-04). Sin experimentos: E5–E6 vacíos. Recuento E0–E4 sin cambios.",
+  "nota_ciclo_2026_11_12": "Novedad desde ciclo 2026-11-11: nuevo maestro_cuantico_ultima_corrida.json (2026-11-12 08:52): VQE+annealing sobre hamiltoniano demo 2q, simulación clásica statevector, semilla 42 reproducible (dos corridas idénticas), error_abs 8,87e-3 frente a diagonalización exacta. Es SIMULACIÓN (nivel E2 de esta escala, no experimento; su etiqueta interna 'E3_software_simulacion' no coincide con la escala del registro: PENDIENTE DE VERIFICACIÓN/armonizar); no es modelo físico del proyecto ni ventaja cuántica; no crea entrada ev_. Repo Atlas0 main sigue en c45dc21; PR #2 y #3 abiertos sin actividad. E5–E6 vacíos. Recuento sin cambios.",
+  "nota_ciclo_2026_11_16": "sin_cambios sustantivos desde ciclo 2026-11-13: maestro_cuantico_ultima_corrida.json regenerado 2026-11-16 09:30 (misma semilla 42, energia -1,03516, error_abs 8,87e-3, 183 iteraciones; etiqueta E2_simulacion_propia ya coherente con la escala; simulación, no experimento; no crea entrada ev_). Repo Atlas0 main sigue en c45dc21; PR #2 y #3 abiertos sin actividad desde 2026-11-04. E5–E6 vacíos. Recuento sin cambios.",
+  "nota_ciclo_2026_11_17": "sin_cambios sustantivos desde ciclo 2026-11-16: maestro_cuantico_ultima_corrida.json regenerado 2026-11-17 09:30 (semilla 42, energia -1,03516, error_abs 8,87e-3, 183 iteraciones; simulación E2, no experimento; sin entrada ev_ nueva). Repo Atlas0 main sigue en c45dc21; PR #2 y #3 abiertos sin actividad desde 2026-11-04. E5–E6 vacíos. Recuento E0–E4 sin cambios.",
+  "nota_ciclo_2026_11_18": "sin_cambios sustantivos desde ciclo 2026-11-17: maestro_cuantico_ultima_corrida.json regenerado 2026-11-18 09:26 con resultado idéntico (semilla 42, energia -1,03516, error_abs 8,87e-3, 183 iteraciones; simulación E2, no experimento; sin entrada ev_ nueva). Repo Atlas0 main sigue en c45dc21 (sin cambios). E5–E6 vacíos.",
+  "nota_ciclo_2026_11_23": "sin_cambios sustantivos desde ciclo 2026-11-20: maestro_cuantico_ultima_corrida.json regenerado 2026-11-23 09:31 con resultado idéntico (semilla 42, energia -1,03516, error_abs 8,87e-3; simulación E2, no experimento; sin entrada ev_ nueva). Repo Atlas0 main sigue en c45dc21; PR #2 y #3 abiertos sin actividad desde 2026-11-04. E5–E6 vacíos. Recuento E0–E4 sin cambios (E4_literatura_terceros 7; E4+_propio 0).",
+  "nota_ciclo_2026_11_25": "Novedad: maestro_cuantico_ultima_corrida.json (2026-11-25 09:35): VQE+SA demo 2q en simulacion clasica Statevector, semilla 42, error_abs 8.87e-3 vs diagonalizacion exacta; E2 simulacion propia, no hardware, hamiltoniano de demostracion. Repo Atlas0 sin commits nuevos (pushed_at 2026-11-04, ultimo commit c45dc21 2026-10-30). E5-E6 vacios.",
+  "nota_ciclo_2026_11_26": "Novedad: maestro_cuantico_ultima_corrida.json regenerado 2026-11-26 09:32 (semilla 42, energia -1,03516, error_abs 8,87e-3, resultado identico); E2 simulacion propia, no hardware, hamiltoniano demo. Repo Atlas0 sin commits nuevos (ultimo c45dc21 2026-10-30). E5-E6 vacios.",
+  "nota_ciclo_2026_12_01": "Novedad: repo Atlas0 main avanzo a fb8d546 (2026-11-28 00:08 UTC): fusionados PR #2 (alineacion docs E2 simulacion, no experimento) y PR #3 (hitos phase2 sin evidencia -> PENDIENTE DE VERIFICACION); cambios solo documentales, sin cambio de nivel ni nuevas entradas. Local sin cambios de contenido desde 2026-11-28 20:24. E5-E6 vacios.",
+  "nota_ciclo_2026_12_03": "Novedad: maestro_cuantico_ultima_corrida.json (2026-12-03 09:27): VQE+annealing sobre hamiltoniano demo 2q (statevector qiskit, simulación clásica, no hardware); E=-1.03516 vs exacta -1.04403 (err 8.9e-3); reproducible con semilla 42. Nivel E2 simulación propia, no resultado del proyecto ni experimento. Repo Atlas0 sin cambios (último merge 2026-11-28 00:08 UTC). E5-E6 vacíos."
  },
  "registro": [
   {
@@ -333,6 +346,29 @@
    "nota": "CI success verifica que el workflow pasa, no la física; demo TQC = simulación de juguete; Lean no validado en CI",
    "originalidad": "propuesta_propia",
    "justificacion_originalidad": "estado documental del repo propio"
+  },
+  {
+   "id": "ev_31",
+   "afirmacion": "Repo Atlas0: PR #2 (docs/ordenador_hibrido/*, alineación con material local; simulaciones sim_mvm y planificador = E2 simulación) y PR #3 (docs/atlas0_phase2.md, 3 hitos sin evidencia marcados PENDIENTE DE VERIFICACIÓN) abiertos 2026-11-04/05 UTC+1, sin fusionar; check CI py_compile pass en ambos",
+   "nivel": "E1",
+   "tipo": "documental",
+   "fuente": "GitHub CLI solo lectura 2026-11-05 (gh pr list/view/checks)",
+   "estado": "verificado",
+   "nota": "Pendiente de revisión y fusión por Lázaro; CI py_compile solo verifica sintaxis, no la física; no eleva el nivel de evidencia del proyecto",
+   "originalidad": "propuesta_propia",
+   "justificacion_originalidad": "estado documental del repo propio"
+  },
+  {
+   "id": "ev_32",
+   "afirmacion": "Corrida de supervision del optimizador compartido (VQE+annealing) sobre hamiltoniano demo 2q: E=-1.035157 vs exacta -1.044031, error abs 0.00887, 183 iteraciones, reproducible con semilla 42",
+   "nivel": "E2",
+   "tipo": "simulacion",
+   "fuente": "maestro_cuantico_ultima_corrida.json 2026-12-02",
+   "estado": "verificado",
+   "nota": "Simulacion clasica statevector, no hardware cuantico; hamiltoniano demo sin fuente del proyecto; no demuestra ventaja cuantica",
+   "originalidad": "propuesta_propia",
+   "justificacion_originalidad": "salida de codigo propio"
   }
- ]
+ ],
+ "nota_ciclo_2026_12_02": "Novedad: maestro_cuantico_ultima_corrida.json (2026-12-02 09:27 Europe/Madrid): simulacion clasica qiskit Statevector, hamiltoniano demo 2q, semilla 42, E=-1.03516 vs exacta -1.04403 (error abs 8.9e-3), reproducible con misma semilla; no es hardware ni resultado del proyecto. Repo Atlas0 sin commits nuevos desde fb8d546 (2026-11-28). E5-E6 vacios."
 }
