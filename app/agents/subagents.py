@@ -89,9 +89,12 @@ class DetectorDuplicados(WorkerAgent):
     def check(self):
         spec = importlib.util.spec_from_file_location("near_dup", ROOT / "scripts" / "near_dup.py")
         nd = importlib.util.module_from_spec(spec); spec.loader.exec_module(nd)
+        motor = nd.motor_similitud()
+        if motor != "sklearn_tfidf":
+            return {"motor_similitud": motor, "problemas": ["scikit-learn no disponible: near_dup no se ejecuta para evitar falsos positivos"]}
         items = nd.load_pairs(); exact, near = nd.analyse_pairs(items, 0.85); lk = nd.leaks(exact, near, items)
         return {"pares": len(items), "grupos_exactos": len(exact), "casi": len(near), "filtraciones_a_test": len(lk),
-                "problemas": [f"{len(lk)} filtraciones a test"] if lk else []}
+                "motor_similitud": motor, "problemas": [f"{len(lk)} filtraciones a test"] if lk else []}
 
 
 @register

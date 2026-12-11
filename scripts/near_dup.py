@@ -5,7 +5,7 @@ Evidencia: E3 software (herramienta probada); los hallazgos son E1 (análisis te
 
     python scripts/near_dup.py [--threshold 0.85] [--quarantine] [--out reports/near_dup_FECHA]
 """
-import argparse, hashlib, json, re, sys, unicodedata
+import argparse, hashlib, json, re, sys, unicodedata, warnings
 from datetime import date
 from pathlib import Path
 
@@ -86,6 +86,16 @@ def load_pairs():
     return items
 
 
+def motor_similitud() -> str:
+    """'sklearn_tfidf' si scikit-learn está disponible; si no, 'fallback_conteos' (coseno de conteos
+    de 5-gramas sin TF-IDF sublineal), que puntúa más alto y da casi-duplicados espurios."""
+    try:
+        import sklearn  # noqa: F401
+        return "sklearn_tfidf"
+    except (ImportError, OSError):
+        return "fallback_conteos"
+
+
 def cosine_pairs(texts, threshold):
     if len(texts) < 2:
         return []
@@ -95,6 +105,9 @@ def cosine_pairs(texts, threshold):
         X = TfidfVectorizer(analyzer="char_wb", ngram_range=(5, 5), sublinear_tf=True, min_df=1).fit_transform(texts)
         matrix = cosine_similarity(X, X)
     except (ImportError, OSError):
+        warnings.warn("near_dup: scikit-learn no disponible; coseno de conteos sin TF-IDF "
+                      "(resultados no comparables, posibles falsos positivos). Usá un Python con scikit-learn.",
+                      RuntimeWarning, stacklevel=2)
         from collections import Counter
         vectors = [Counter(text[i:i + 5] for i in range(len(text) - 4)) for text in texts]
         norms = [(sum(v * v for v in vector.values())) ** 0.5 for vector in vectors]
@@ -199,7 +212,15 @@ def main(argv=None):
     ap.add_argument("--threshold", type=float, default=0.85)
     ap.add_argument("--quarantine", action="store_true")
     ap.add_argument("--out", default=str(ROOT / f"reports/near_dup_{date.today().isoformat()}"))
+    ap.add_argument("--permitir-fallback", action="store_true",
+                    help="permite correr sin scikit-learn (resultados no comparables con los informes TF-IDF)")
     a = ap.parse_args(argv)
+    motor = motor_similitud()
+    if motor != "sklearn_tfidf" and not a.permitir_fallback:
+        print("ERROR near_dup: falta scikit-learn; sin él el coseno no usa TF-IDF y da falsos positivos. "
+              "Ejecutá con un Python que tenga scikit-learn (p. ej. el .venv de despliegue: ../.venv/bin/python scripts/near_dup.py) o pasá --permitir-fallback.",
+              file=sys.stderr)
+        return 2
     test_sha = hashlib.sha256((DATA / "test.jsonl").read_bytes()).hexdigest()
     items = load_pairs()
     exact, near = analyse_pairs(items, a.threshold)
@@ -213,7 +234,7 @@ def main(argv=None):
     rep = {
         "meta": {"fecha": date.today().isoformat(), "autor": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
                  "licencia": "CC BY 4.0", "metodo": "sha256 de texto normalizado + coseno TF-IDF char 5-gramas + contención shingles 20 car. sin espacios (contenido vs test, >=0.8)",
-                 "umbral": a.threshold, "evidencia": "E1_analisis_textual", "herramienta": "scripts/near_dup.py (E3 software)"},
+                 "umbral": a.threshold, "motor_similitud": motor, "evidencia": "E1_analisis_textual", "herramienta": "scripts/near_dup.py (E3 software)"},
         "test_sha256": test_sha, "test_intacto": test_sha == TEST_SHA,
         "pares_por_split": counts,
         "pares": {"exactos_grupos": len(exact), "casi_total": len(near), "casi_mismo_split": within(near),

@@ -28,3 +28,10 @@ def test_regression_b6d4ab22_alias_path_pdf_spacing():
     assert len(lk) == 1 and lk[0]["tipo"] == "contencion" and lk[0]["split"] == "train"
     other = mk("val", tpl + "Teoría de grafos espectrales y particiones balanceadas en redes de sensores. " * 5, "{}")
     assert nd.leaks([], [], [other, items[1]]) == []
+
+
+def test_main_falla_sin_sklearn(monkeypatch, capsys):
+    """Sin scikit-learn, main() devuelve 2 y avisa en vez de producir falsos positivos silenciosos."""
+    monkeypatch.setattr(nd, "motor_similitud", lambda: "fallback_conteos")
+    assert nd.main(["--out", "/nonexistent/no_se_escribe"]) == 2
+    assert "scikit-learn" in capsys.readouterr().err
