@@ -71,7 +71,7 @@
     "2026-10-30 12:52 Madrid: activación LLP FUSIÓN IA; Gateway LLP solo transporte; handoffs en modo prueba",
     "2026-12-11 Lázaro aprueba en chat («Realizalo todo») las mejoras locales de P003: bloqueo de retirados en merge_pares.py, originalidad/estado/licencias, regenerar paquete GPU, relevo de proyectos y commit local solo de knowledge/fusi-n-carpeta/; sin push, sin publicar, sin entrenar 7B"
   ],
-  "proximo_paso": "aprobación de Lázaro para: push del commit local, fusión de los 26 simulados de GRAVEDAD, corregir cero-a-amoniaco, GPU/entrenamiento 7B y pares de proyectos prioritarios",
+  "proximo_paso": "aprobación de Lázaro para: push de los commits locales, decisión sobre los 146 pares con licencia restrictiva, retirada de casi duplicados redundantes, fusión real del borrador de 39 pares, corregir cero-a-amoniaco y GPU/entrenamiento 7B (GRAVEDAD v1 y cero-a externos: no fusionar)",
   "smoke_run_aprobacion": {
     "modelo": "HuggingFaceTB/SmolLM2-135M-Instruct",
     "adaptador": "adapters/smoke_lowmem",
@@ -128,5 +128,15 @@
       "revision_legal_formal": "PENDIENTE DE VERIFICACIÓN"
     },
     "paquete_gpu_sha256": "885edc713664096d902058ba967e51adf298f5dd40ee4e32212fc01483c87009"
+  },
+  "mejoras_2026_12_11": {
+    "informe": "docs/auditoria_mejoras_2026_12_11.json",
+    "aprobacion": "«Mejora todos» (Lázaro López Paz, 2026-12-11)",
+    "trazabilidad": "62 fuentes ausentes: 60 borradas en 5b53da6, 1 copia borrada en 6ecb562, 1 movida en b08dee0; todas recuperables en git y con copia idéntica en el workspace",
+    "licencias": "146 pares de proyectos con licencia restrictiva (helioatlas, quantumsynovia, glyd-qsense, omni) dentro de un dataset CC BY 4.0: decisión de Lázaro",
+    "externos": "cero-a (8) ya están como simulados con ruta antigua; GRAVEDAD del workspace es la v1 sustituida: no fusionar",
+    "casi_duplicados": "train 13 redundantes o plantillas, val 35 redundantes, test 3 redundantes (solo diagnóstico), simulados 66 variantes legítimas",
+    "borrador": "39 pares para los 12 prioritarios en data/borrador_pares_12_prioritarios.jsonl; dry-run por carpetas 39/39 aceptados, 0 rechazos; Jaccard máximo intra 0.4296 y contra test 0.3049; sin fusionar",
+    "integridad": "train, val, test, simulados y manifest sin cambios"
   }
 }
