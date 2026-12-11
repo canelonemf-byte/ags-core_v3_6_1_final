@@ -34,7 +34,9 @@ def test_bloquea_por_hash_aunque_cambie_la_fuente(x):
 def test_bloquea_por_id_y_por_normalizacion(x):
     p = x["par"]
     assert _hit("x", "y", rid=p["id"])[0] == "id"
-    assert _hit("  " + p["instruction"].upper() + " ", p["response"])[0] == "hash_normalizado"
+    # 2026-12-11: mayúsculas solo en caracteres cuyo lower(upper(c)) == lower(c) (p. ej. «ı» -> «I» -> «i» no es reversible)
+    sube = "".join(c.upper() if c.upper().lower() == c.lower() else c for c in p["instruction"])
+    assert _hit("  " + sube + " ", p["response"])[0] == "hash_normalizado"
 
 
 def test_no_bloquea_par_ajeno():

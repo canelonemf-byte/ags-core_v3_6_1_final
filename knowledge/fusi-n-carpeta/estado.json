@@ -71,7 +71,7 @@
     "2026-10-30 12:52 Madrid: activación LLP FUSIÓN IA; Gateway LLP solo transporte; handoffs en modo prueba",
     "2026-12-11 Lázaro aprueba en chat («Realizalo todo») las mejoras locales de P003: bloqueo de retirados en merge_pares.py, originalidad/estado/licencias, regenerar paquete GPU, relevo de proyectos y commit local solo de knowledge/fusi-n-carpeta/; sin push, sin publicar, sin entrenar 7B"
   ],
-  "proximo_paso": "aprobación de Lázaro para: push de los commits locales, decisión sobre los 146 pares con licencia restrictiva, retirada de casi duplicados redundantes, fusión real del borrador de 39 pares, corregir cero-a-amoniaco y GPU/entrenamiento 7B (GRAVEDAD v1 y cero-a externos: no fusionar)",
+  "proximo_paso": "decisión de Lázaro sobre los 2 pares de helioatlas en test congelado (enmienda del prerregistro o uso solo interno), corregir cero-a-amoniaco y GPU externa/entrenamiento 7B con aprobación",
   "smoke_run_aprobacion": {
     "modelo": "HuggingFaceTB/SmolLM2-135M-Instruct",
     "adaptador": "adapters/smoke_lowmem",
@@ -138,5 +138,44 @@
     "casi_duplicados": "train 13 redundantes o plantillas, val 35 redundantes, test 3 redundantes (solo diagnóstico), simulados 66 variantes legítimas",
     "borrador": "39 pares para los 12 prioritarios en data/borrador_pares_12_prioritarios.jsonl; dry-run por carpetas 39/39 aceptados, 0 rechazos; Jaccard máximo intra 0.4296 y contra test 0.3049; sin fusionar",
     "integridad": "train, val, test, simulados y manifest sin cambios"
+  },
+  "fusion_limpieza_2026_12_11": {
+    "aprobacion": "Lázaro López Paz 2026-12-11 «Realizalo todo y qué quedé perfecto»",
+    "respaldo": "/workspace/backups/fusi-n-carpeta/20261211_1545_pre_fusion_limpieza_push/",
+    "retirados": "185 a data/retirados.jsonl: 144 licencia_restrictiva_grupo_c (99 train, 45 val) y 41 duplicado_o_plantilla_redundante (copia neuroglyq, 5 plantillas Proyecto_numero_3..7, 35 copias drive/documento_maestro_proyecto.md)",
+    "fusion": "39 pares nuevos de 12 proyectos prioritarios en train (0 rechazos, 0 dup, 0 near_dup, 0 retirado_bloqueado)",
+    "recuentos": {
+      "antes": {
+        "train": 913,
+        "val": 217,
+        "test": 66,
+        "simulados": 255
+      },
+      "despues": {
+        "train": 847,
+        "val": 137,
+        "test": 66,
+        "simulados": 255
+      }
+    },
+    "originalidad": "0 near-dup >= 0.85 entre splits; máximos entre splits train-val 0.7811, train-test 0.748, val-test 0.4412; intra train 0.8318, val 0.8024",
+    "test_congelado": "sin cambios; conserva 2 pares de helioatlas-helio3 (licencia restrictiva) por prerregistro: no redistribuir test.jsonl como CC BY 4.0",
+    "sha256": {
+      "train.jsonl": "795846cfa636b7e0e69405564cda00ac5dba5593e1e06be7b42017a5f1166910",
+      "val.jsonl": "eb06c3b8f86e740e73b65b50561f8a47b6a2a2fcc04e7e5f75acfc51a142cfdd",
+      "test.jsonl": "0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5",
+      "simulados.jsonl": "282682cf3ee6be87e93507d04e6947ab87d6c439dd48e61666782878d77e2ae1",
+      "retirados.jsonl": "9c37c27c02233534c5e49670913a7223a309d7e74569d8a826b9985782686a3a",
+      "rechazados.jsonl": "8904caac7cd1435eb4ae48d76a8cf044b0ad9c24f3b060b190afd48c9b5ded14"
+    },
+    "paquete_gpu": {
+      "zip": "/workspace/gpu_externa_pkg/agsgpt_lora_pkg.zip",
+      "sha256": "5e48f7e43c87a9bba67c7796aca7a5b3edb7560eb409a7bb601ba23e3190946e",
+      "archivos": 15,
+      "recuentos": "train 847, val 137, test 66, sin_respuesta 100",
+      "verificacion": "SHA256SUMS OK; celdas 0-3 sin GPU OK; 0 correos reales (solo falso positivo st.cache)"
+    },
+    "tests": "429 passed, 1 skipped (fusi-n-carpeta/tests + test_v36 + test_near_dup + test_lora); test de normalización ajustado para «ı» no reversible",
+    "merge_pares": "fecha con zona Europe/Madrid (antes +02:00 fijo)"
   }
 }

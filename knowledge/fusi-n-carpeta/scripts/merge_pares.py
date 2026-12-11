@@ -14,6 +14,7 @@ Autor: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asisten
 import hashlib, json, re, shutil, sys, unicodedata
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 SEED = 42
 HERE = Path(__file__).resolve().parents[1]
@@ -151,7 +152,7 @@ def main():
     ap.add_argument("--input", action="append", default=[], help="lora_pares.jsonl extra (proyecto = carpeta padre); implica revisión")
     a = ap.parse_args()
     check_test()
-    now = datetime.now(timezone(timedelta(hours=2))).isoformat(timespec="minutes")
+    now = datetime.now(ZoneInfo("Europe/Madrid")).isoformat(timespec="minutes")  # 2026-12-11: zona real (antes +02:00 fijo)
     data = {sp: load(sp) for sp in SPLITS}
     ids, hashes, src_split = set(), set(), {}
     for sp, rows in data.items():

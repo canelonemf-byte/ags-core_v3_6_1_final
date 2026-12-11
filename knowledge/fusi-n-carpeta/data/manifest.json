@@ -15,14 +15,14 @@
  ],
  "splits": {
   "train": {
-   "pares": 913,
-   "documentos": 217,
-   "sha256": "e1e55ae29b20fccaa121d9e7cabd25b69e1ca562ccb64da583e5d107a7d924d2"
+   "pares": 847,
+   "documentos": 198,
+   "sha256": "795846cfa636b7e0e69405564cda00ac5dba5593e1e06be7b42017a5f1166910"
   },
   "val": {
-   "pares": 217,
-   "documentos": 32,
-   "sha256": "5b4db7ff329ab095324e026e327bee3c3a14a2649320e93e4ea46820bf6aa320"
+   "pares": 137,
+   "documentos": 23,
+   "sha256": "eb06c3b8f86e740e73b65b50561f8a47b6a2a2fcc04e7e5f75acfc51a142cfdd"
   },
   "test": {
    "pares": 66,
@@ -30,7 +30,7 @@
    "sha256": "0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5"
   }
  },
- "total_pares": 1196,
+ "total_pares": 1050,
  "por_fuente": {
   "/workspace/knowledge/oraculo/matematicas/pares_matematicas.jsonl#AL-01": {
    "split": "train",
@@ -222,7 +222,7 @@
   },
   "knowledge/api-seguridad-postcuantica/README-v2.md": {
    "split": "train",
-   "pares": 4
+   "pares": 6
   },
   "knowledge/api-seguridad-postcuantica/README.md": {
    "split": "test",
@@ -242,7 +242,7 @@
   },
   "knowledge/api-seguridad-postcuantica/docs/informe_auditoria_quantum_blueprint.md": {
    "split": "train",
-   "pares": 1
+   "pares": 2
   },
   "knowledge/apoquadina-3/README.md": {
    "split": "train",
@@ -304,6 +304,10 @@
    "split": "train",
    "pares": 3
   },
+  "knowledge/control-tiempo-gravedad/PLAN_REALIZABLE.md": {
+   "split": "train",
+   "pares": 3
+  },
   "knowledge/control-tiempo-gravedad/README.md": {
    "split": "test",
    "pares": 2
@@ -348,30 +352,6 @@
    "split": "train",
    "pares": 1
   },
-  "knowledge/glyd-qsense/LICENSE-docs.md": {
-   "split": "train",
-   "pares": 1
-  },
-  "knowledge/glyd-qsense/README.md": {
-   "split": "train",
-   "pares": 3
-  },
-  "knowledge/glyd-qsense/docs/Dossier_Integral_Plan_Maestro_de_Implementacion_del_Sensor_GlyD-QSense.md": {
-   "split": "val",
-   "pares": 26
-  },
-  "knowledge/glyd-qsense/docs/Expediente_Tecnico_de_Validacion_Sistema_de_Termometria_Cuantica_Organica_GlyD-QSense.md": {
-   "split": "val",
-   "pares": 9
-  },
-  "knowledge/glyd-qsense/docs/Proyecto_GlyD-QSense_Documento_Tecnico_de_Publicacion.md": {
-   "split": "train",
-   "pares": 6
-  },
-  "knowledge/glyd-qsense/docs/proyecto_GlyD-QSense.md": {
-   "split": "train",
-   "pares": 1
-  },
   "knowledge/gravedad/registro_evidencia.json": {
    "split": "val",
    "pares": 7
@@ -386,7 +366,7 @@
   },
   "knowledge/helio3-fusion-qmc-h3/docs/Resumen_del_Proyecto_Maestro__Reactor_de_Fusion_Aneutronica_QMC-H3.md": {
    "split": "train",
-   "pares": 1
+   "pares": 2
   },
   "knowledge/helio3-fusion-qmc-h3/docs/notebooklm/01_HELIO3_QMC-H3.md": {
    "split": "train",
@@ -394,46 +374,10 @@
   },
   "knowledge/helio3-fusion-qmc-h3/docs/notebooklm/DISCREPANCIAS_QMC_H3.md": {
    "split": "train",
-   "pares": 12
-  },
-  "knowledge/helioatlas-helio3/AGENTS.md": {
-   "split": "train",
-   "pares": 15
-  },
-  "knowledge/helioatlas-helio3/LICENSE-docs.md": {
-   "split": "train",
-   "pares": 1
-  },
-  "knowledge/helioatlas-helio3/README.md": {
-   "split": "train",
-   "pares": 5
-  },
-  "knowledge/helioatlas-helio3/docs/Analisis_Comparativo__Recoleccion_de_Helio-3_3He_Regolito_Lunar_vs._Viento_Solar.md": {
-   "split": "val",
-   "pares": 1
-  },
-  "knowledge/helioatlas-helio3/docs/Analisis_Estrategico_para_la_Recoleccion_de_Helio-3_3He___Del_Regolito_Lunar_a_la_Captura_en_el_Punto_L1.md": {
-   "split": "train",
-   "pares": 1
-  },
-  "knowledge/helioatlas-helio3/docs/Comparative_Strategic_Analysis__The_Acquisition_of_Helium-3_3He_Lunar_Regolith_Mining_vs._Solar_Wind_Harvesting.md": {
-   "split": "train",
-   "pares": 1
-  },
-  "knowledge/helioatlas-helio3/docs/Informe_Tecnico-_Comparativa_de_Recoleccion_de_Helio-3_3He_Regolito_Lunar_vs.md": {
-   "split": "train",
-   "pares": 1
-  },
-  "knowledge/helioatlas-helio3/docs/Recoleccion_de_Helio_3.md": {
-   "split": "train",
-   "pares": 1
+   "pares": 14
   },
   "knowledge/helioatlas-helio3/docs/Strategic_Roadmap_for_Helium-3_Extraction__Technical_Specifications_Economic_Models_and_Multi-Phase_Implementation_20262.md": {
    "split": "test",
-   "pares": 1
-  },
-  "knowledge/helioatlas-helio3/package.json": {
-   "split": "val",
    "pares": 1
   },
   "knowledge/helioatlas-helio3/tsconfig.json": {
@@ -454,7 +398,7 @@
   },
   "knowledge/hibridacion-ia-biologica-fmo/docs/FMO_Hybrid_AI_Technical_Report.md": {
    "split": "train",
-   "pares": 2
+   "pares": 6
   },
   "knowledge/hibridacion-ia-biologica-fmo/docs/Implementacion_Avanzada-_Proyecto_Atlas_Cientifico_FMO-HEOM-IA.md": {
    "split": "test",
@@ -480,9 +424,13 @@
    "split": "train",
    "pares": 1
   },
+  "knowledge/lecn-llp-evolucion-cuantica/AVISO_TABLA_V2.md": {
+   "split": "train",
+   "pares": 1
+  },
   "knowledge/lecn-llp-evolucion-cuantica/README.md": {
    "split": "train",
-   "pares": 2
+   "pares": 4
   },
   "knowledge/lecn-llp-evolucion-cuantica/docs/LOGARITHMUS_BIOLOGICUS_QUANTICUS_v2.0.docx.md": {
    "split": "train",
@@ -530,7 +478,7 @@
   },
   "knowledge/logarithmus-biologicus-quanticus/docs/Logarithmus_Biologicus_Quanticus_v2.0.md": {
    "split": "train",
-   "pares": 1
+   "pares": 4
   },
   "knowledge/mei-rit-propulsion/MEI-RIT_MONOGRAFIA.md": {
    "split": "train",
@@ -678,19 +626,19 @@
   },
   "knowledge/neuro-kinetic-parkinson-alzheimer/docs/Reporte_Tecnico_de_Capacidades__Validacion_de_Protocolos_de_Liberacion_Controlada_Neuroprotectora.md": {
    "split": "train",
+   "pares": 4
+  },
+  "knowledge/neuroglyq/DATOS_PENDIENTES.md": {
+   "split": "train",
    "pares": 1
   },
   "knowledge/neuroglyq/README.md": {
    "split": "train",
    "pares": 2
   },
-  "knowledge/neuroglyq/docs/Copia_de_PROYECTO_NEUROGLYQ_v2.md": {
-   "split": "train",
-   "pares": 1
-  },
   "knowledge/neuroglyq/docs/Informe_Tecnico_Integral_Plataforma_de_Neuromodulacion_de_Precision_NeuroGlyQ.md": {
    "split": "train",
-   "pares": 8
+   "pares": 11
   },
   "knowledge/neuroglyq/docs/NeuroGlyQ_Plataforma_Neuroinhibitoria_de_Precision_Cuantica_Guiada_por_Inteligencia_Artificial_-_Memoria_Tecnica_Definit.md": {
    "split": "train",
@@ -718,7 +666,7 @@
   },
   "knowledge/nt-000-neuromorphic/docs/proyecto_nt000_informe_completo.md": {
    "split": "train",
-   "pares": 1
+   "pares": 4
   },
   "knowledge/nt-000-neuromorphic/docs/simulacion_cuantica_16pmvs_reporte.md": {
    "split": "train",
@@ -726,22 +674,6 @@
   },
   "knowledge/nuevos-inventos-ia/README.md": {
    "split": "test",
-   "pares": 1
-  },
-  "knowledge/omni-diagnostico-medico/LICENSE-docs.md": {
-   "split": "train",
-   "pares": 1
-  },
-  "knowledge/omni-diagnostico-medico/README.md": {
-   "split": "train",
-   "pares": 2
-  },
-  "knowledge/omni-diagnostico-medico/docs/omni_2_proyecto.md": {
-   "split": "train",
-   "pares": 1
-  },
-  "knowledge/omni-diagnostico-medico/docs/proyecto_diagnostico_medico_para_todos.md": {
-   "split": "train",
    "pares": 1
   },
   "knowledge/omniscience/README.md": {
@@ -836,10 +768,6 @@
    "split": "train",
    "pares": 1
   },
-  "knowledge/ordenador-hibrido-no-binario/drive/documento_maestro_proyecto.md": {
-   "split": "val",
-   "pares": 35
-  },
   "knowledge/ordenador-hibrido-no-binario/estado_proyecto_llp.json": {
    "split": "train",
    "pares": 1
@@ -910,7 +838,7 @@
   },
   "knowledge/quantum-blueprint/docs/Plan_Maestro_de_Ejecucion__The_Quantum_Blueprint.md": {
    "split": "train",
-   "pares": 1
+   "pares": 4
   },
   "knowledge/quantum-topology-2026/README.md": {
    "split": "test",
@@ -919,46 +847,6 @@
   "knowledge/quantum-topology-2026/docs/Dossier_Tecnico_de_Replicacion__Ecosistema_Cuantico-Fractal_Protocolo_Barcelona_2026.md": {
    "split": "train",
    "pares": 1
-  },
-  "knowledge/quantumsynovia-metalub/LICENSE-docs.md": {
-   "split": "train",
-   "pares": 1
-  },
-  "knowledge/quantumsynovia-metalub/QSM_Full_Publishable_Technical_Report.md": {
-   "split": "train",
-   "pares": 34
-  },
-  "knowledge/quantumsynovia-metalub/QSM_Video_Guion_Completo_Extenso.md": {
-   "split": "train",
-   "pares": 14
-  },
-  "knowledge/quantumsynovia-metalub/README.md": {
-   "split": "val",
-   "pares": 4
-  },
-  "knowledge/quantumsynovia-metalub/docs/Fusion_Registro_Maestro_Tecnico__Sistema_QuantumSynovia_MetaLub_QSM.md": {
-   "split": "val",
-   "pares": 2
-  },
-  "knowledge/quantumsynovia-metalub/docs/Informe_Tecnico_Maestro__QuantumSynovia_MetaLub_QSM_Registro_de_Tecnologia_y_Protocolos_Cientificos.md": {
-   "split": "train",
-   "pares": 1
-  },
-  "knowledge/quantumsynovia-metalub/docs/QSM_DFT_Complete_Presentation.md": {
-   "split": "train",
-   "pares": 1
-  },
-  "knowledge/quantumsynovia-metalub/docs/Registro_Maestro_Tecnico__Sistema_QuantumSynovia_MetaLub_QSM.md": {
-   "split": "val",
-   "pares": 1
-  },
-  "knowledge/quantumsynovia-metalub/docs/Registro_Maestro_de_Tecnologia__QuantumSynovia_MetaLub_QSM_-1.md": {
-   "split": "val",
-   "pares": 1
-  },
-  "knowledge/quantumsynovia-metalub/docs/notebooklm/03_QSM.md": {
-   "split": "train",
-   "pares": 7
   },
   "knowledge/red-neuronal-gpt-pytorch/README.md": {
    "split": "train",
@@ -970,7 +858,7 @@
   },
   "knowledge/red-neuronal-gpt-pytorch/docs/Reporte_Tecnico_Consolidado_AGs_Core.md": {
    "split": "train",
-   "pares": 1
+   "pares": 4
   },
   "knowledge/red-neuronal-gpt-pytorch/docs/Zenodo_AGs_Core_v3_Complete_Specification.md": {
    "split": "test",
@@ -1062,7 +950,7 @@
   },
   "knowledge/sensores-cuanticos/docs/Libro_Blanco_Sensores_Cuanticos.md": {
    "split": "train",
-   "pares": 1
+   "pares": 5
   },
   "knowledge/sensores-cuanticos/docs/Proyecto_1_Sensor_Cuantico_Lazaro_Lopez_Paz_v1-.md": {
    "split": "val",
@@ -1074,23 +962,23 @@
   },
   "knowledge/sensores-cuanticos/docs/Proyecto_numero_3_30_07_2026.md": {
    "split": "train",
-   "pares": 18
+   "pares": 17
   },
   "knowledge/sensores-cuanticos/docs/Proyecto_numero_4_30_07_2026.md": {
    "split": "train",
-   "pares": 18
+   "pares": 17
   },
   "knowledge/sensores-cuanticos/docs/Proyecto_numero_5_30_07_2026.md": {
    "split": "train",
-   "pares": 21
+   "pares": 20
   },
   "knowledge/sensores-cuanticos/docs/Proyecto_numero_6_30_07_2026.md": {
    "split": "train",
-   "pares": 15
+   "pares": 14
   },
   "knowledge/sensores-cuanticos/docs/Proyecto_numero_7_30_07_2026.md": {
    "split": "train",
-   "pares": 16
+   "pares": 15
   },
   "knowledge/sensores-cuanticos/docs/notebooklm/09_SENSORES_LDCHIP.md": {
    "split": "train",
@@ -1117,21 +1005,32 @@
    "pares": 1
   }
  },
- "fecha": "2026-11-16T11:50+02:00",
+ "fecha": "2026-12-11T15:47+01:00",
  "ultima_fusion": {
-  "fecha": "2026-11-16T11:50+02:00",
+  "fecha": "2026-12-11T15:47+01:00",
   "archivos_encontrados": [
-   "knowledge/omniscience/lora_pares.jsonl"
+   "knowledge/fusi-n-carpeta/data/borrador_pares/api-seguridad-postcuantica/lora_pares.jsonl",
+   "knowledge/fusi-n-carpeta/data/borrador_pares/control-tiempo-gravedad/lora_pares.jsonl",
+   "knowledge/fusi-n-carpeta/data/borrador_pares/helio3-fusion-qmc-h3/lora_pares.jsonl",
+   "knowledge/fusi-n-carpeta/data/borrador_pares/hibridacion-ia-biologica-fmo/lora_pares.jsonl",
+   "knowledge/fusi-n-carpeta/data/borrador_pares/lecn-llp-evolucion-cuantica/lora_pares.jsonl",
+   "knowledge/fusi-n-carpeta/data/borrador_pares/logarithmus-biologicus-quanticus/lora_pares.jsonl",
+   "knowledge/fusi-n-carpeta/data/borrador_pares/neuro-kinetic-parkinson-alzheimer/lora_pares.jsonl",
+   "knowledge/fusi-n-carpeta/data/borrador_pares/neuroglyq/lora_pares.jsonl",
+   "knowledge/fusi-n-carpeta/data/borrador_pares/nt-000-neuromorphic/lora_pares.jsonl",
+   "knowledge/fusi-n-carpeta/data/borrador_pares/quantum-blueprint/lora_pares.jsonl",
+   "knowledge/fusi-n-carpeta/data/borrador_pares/red-neuronal-gpt-pytorch/lora_pares.jsonl",
+   "knowledge/fusi-n-carpeta/data/borrador_pares/sensores-cuanticos/lora_pares.jsonl"
   ],
-  "pares_leidos": 239,
-  "pares_nuevos": 0,
+  "pares_leidos": 39,
+  "pares_nuevos": 39,
   "nuevos_por_split": {
-   "train": 0,
+   "train": 39,
    "val": 0,
    "test": 0
   },
-  "simulados_nuevos": 49,
-  "duplicados": 190,
+  "simulados_nuevos": 0,
+  "duplicados": 0,
   "rechazados": 0,
   "datos_reescritos": true
  },
@@ -1151,15 +1050,16 @@
   "decision": "excluir simulados de train/val/test (Lázaro, 2026-10-21)"
  },
  "archivos_sha256": {
-  "rechazados.jsonl": "63a306c27c5eae20c1ffb8d59f9b3721487450e20485bd1367ff7094c36409da",
-  "retirados.jsonl": "2024dc09231652d54324c07762ba483c77d0b15074fb7d112a34b77c649c389f",
+  "borrador_pares_12_prioritarios.jsonl": "e178828b876fb2a38d43736c52739ce00f716dc5e07789d361e5b2bcc2b9ce84",
+  "rechazados.jsonl": "8904caac7cd1435eb4ae48d76a8cf044b0ad9c24f3b060b190afd48c9b5ded14",
+  "retirados.jsonl": "9c37c27c02233534c5e49670913a7223a309d7e74569d8a826b9985782686a3a",
   "simulados.jsonl": "282682cf3ee6be87e93507d04e6947ab87d6c439dd48e61666782878d77e2ae1",
   "sin_respuesta.jsonl": "fe53a5624aeb9f33cc91ab047c89ac7f5c9c4a8c4075d2b4f70df8c38ca95e8d",
   "sin_respuesta_retirados.jsonl": "50fb14089b4ebb722b08f23acfcd53690768eb16944e1eabf5dae2c6d83a4733",
   "sin_respuesta_v1.jsonl": "64f6863b90be2a24d1a36299fd7bf9ac8d89e8956bbe316701371b473825365e",
   "test.jsonl": "0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5",
-  "train.jsonl": "e1e55ae29b20fccaa121d9e7cabd25b69e1ca562ccb64da583e5d107a7d924d2",
-  "val.jsonl": "5b4db7ff329ab095324e026e327bee3c3a14a2649320e93e4ea46820bf6aa320",
+  "train.jsonl": "795846cfa636b7e0e69405564cda00ac5dba5593e1e06be7b42017a5f1166910",
+  "val.jsonl": "eb06c3b8f86e740e73b65b50561f8a47b6a2a2fcc04e7e5f75acfc51a142cfdd",
   "test_prerregistro.json": "f3d914df2964bb7a8ce1f14a87e0404e6be6012bb21439390c1fa6feec501ea5",
   "test_ampliado_reserva.json": "4c43b959f7556f19e258f618b148a7c8bab1e41065bdf18c61fbb8a3c00fc551"
  },
@@ -1177,6 +1077,31 @@
    "cambio": "manifiesto actualizado a 206 simulados (+9 OMNISCIENCE C-VIB-004/005/006 añadidos por el Jefe de gabinete el 2026-11-13)",
    "aprobacion": "Lázaro 2026-11-13 «Realizalo todo» en el chat del Jefe de gabinete (verificado en el transcript)",
    "autor": "FUSIÓN IA Agent"
+  },
+  {
+   "fecha": "2026-12-11T15:47+01:00",
+   "cambio": "retirada a retirados.jsonl de 144 pares de licencia restrictiva del grupo C (99 train, 45 val) y 41 duplicados o plantillas redundantes (6 train, 35 val); fusión de 39 pares nuevos de 12 proyectos prioritarios (train); test congelado sin cambios (conserva 2 pares de helioatlas-helio3 por prerregistro)",
+   "sha256_previo": {
+    "train": "e1e55ae29b20fccaa121d9e7cabd25b69e1ca562ccb64da583e5d107a7d924d2",
+    "val": "5b4db7ff329ab095324e026e327bee3c3a14a2649320e93e4ea46820bf6aa320",
+    "manifest": "5850a2939af5449c00eb006523ada10acc3d46e935fe408e5a73c645449775f0"
+   },
+   "recuentos": {
+    "antes": {
+     "train": 913,
+     "val": 217,
+     "test": 66,
+     "simulados": 255
+    },
+    "despues": {
+     "train": 847,
+     "val": 137,
+     "test": 66,
+     "simulados": 255
+    }
+   },
+   "aprobacion": "Lázaro López Paz 2026-12-11 «Realizalo todo y qué quedé perfecto»",
+   "autor": "FUSIÓN IA Agent"
   }
  ],
  "sin_respuesta": {
@@ -1187,5 +1112,14 @@
    "sustituto_v2": 25
   },
   "v1_sha256": "64f6863b90be2a24d1a36299fd7bf9ac8d89e8956bbe316701371b473825365e"
+ },
+ "retirados": {
+  "pares": 192,
+  "nuevos_2026_12_11": 185,
+  "por_motivo_2026_12_11": {
+   "licencia_restrictiva_grupo_c": 144,
+   "duplicado_o_plantilla_redundante": 41
+  },
+  "sha256": "9c37c27c02233534c5e49670913a7223a309d7e74569d8a826b9985782686a3a"
  }
 }

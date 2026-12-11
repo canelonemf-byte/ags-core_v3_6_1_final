@@ -17,12 +17,12 @@
   "train": {
    "pares": 913,
    "documentos": 217,
-   "sha256": "c31436c2c2bc3c34fa2c31f6611346c116a9da6e63c0d341a8d6bc62ba37658f"
+   "sha256": "e1e55ae29b20fccaa121d9e7cabd25b69e1ca562ccb64da583e5d107a7d924d2"
   },
   "val": {
    "pares": 217,
    "documentos": 32,
-   "sha256": "b7ef999b9f734421e2c1932293041bd6c82479636cbfb3debe54a6ba2804f04f"
+   "sha256": "5b4db7ff329ab095324e026e327bee3c3a14a2649320e93e4ea46820bf6aa320"
   },
   "test": {
    "pares": 66,
@@ -1117,21 +1117,21 @@
    "pares": 1
   }
  },
- "fecha": "2026-11-13T00:16+02:00",
+ "fecha": "2026-11-16T11:50+02:00",
  "ultima_fusion": {
-  "fecha": "2026-11-13T00:16+02:00",
+  "fecha": "2026-11-16T11:50+02:00",
   "archivos_encontrados": [
-   "knowledge/gravedad/lora_pares.jsonl"
+   "knowledge/omniscience/lora_pares.jsonl"
   ],
-  "pares_leidos": 42,
-  "pares_nuevos": 6,
+  "pares_leidos": 239,
+  "pares_nuevos": 0,
   "nuevos_por_split": {
-   "train": 1,
-   "val": 5,
+   "train": 0,
+   "val": 0,
    "test": 0
   },
-  "simulados_nuevos": 34,
-  "duplicados": 2,
+  "simulados_nuevos": 49,
+  "duplicados": 190,
   "rechazados": 0,
   "datos_reescritos": true
  },
@@ -1141,11 +1141,11 @@
   "congelado": true
  },
  "simulados": {
-  "pares": 206,
-  "documentos": 42,
-  "sha256": "aadf13eaf512f9d4017d53fdb05d432e237f0705d4a9af5de1aa85acfa872816",
+  "pares": 255,
+  "documentos": 47,
+  "sha256": "282682cf3ee6be87e93507d04e6947ab87d6c439dd48e61666782878d77e2ae1",
   "por_split_origen": {
-   "train": 155,
+   "train": 204,
    "val": 51
   },
   "decision": "excluir simulados de train/val/test (Lázaro, 2026-10-21)"
@@ -1153,13 +1153,13 @@
  "archivos_sha256": {
   "rechazados.jsonl": "63a306c27c5eae20c1ffb8d59f9b3721487450e20485bd1367ff7094c36409da",
   "retirados.jsonl": "2024dc09231652d54324c07762ba483c77d0b15074fb7d112a34b77c649c389f",
-  "simulados.jsonl": "aadf13eaf512f9d4017d53fdb05d432e237f0705d4a9af5de1aa85acfa872816",
+  "simulados.jsonl": "282682cf3ee6be87e93507d04e6947ab87d6c439dd48e61666782878d77e2ae1",
   "sin_respuesta.jsonl": "fe53a5624aeb9f33cc91ab047c89ac7f5c9c4a8c4075d2b4f70df8c38ca95e8d",
   "sin_respuesta_retirados.jsonl": "50fb14089b4ebb722b08f23acfcd53690768eb16944e1eabf5dae2c6d83a4733",
   "sin_respuesta_v1.jsonl": "64f6863b90be2a24d1a36299fd7bf9ac8d89e8956bbe316701371b473825365e",
   "test.jsonl": "0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5",
-  "train.jsonl": "c31436c2c2bc3c34fa2c31f6611346c116a9da6e63c0d341a8d6bc62ba37658f",
-  "val.jsonl": "b7ef999b9f734421e2c1932293041bd6c82479636cbfb3debe54a6ba2804f04f",
+  "train.jsonl": "e1e55ae29b20fccaa121d9e7cabd25b69e1ca562ccb64da583e5d107a7d924d2",
+  "val.jsonl": "5b4db7ff329ab095324e026e327bee3c3a14a2649320e93e4ea46820bf6aa320",
   "test_prerregistro.json": "f3d914df2964bb7a8ce1f14a87e0404e6be6012bb21439390c1fa6feec501ea5",
   "test_ampliado_reserva.json": "4c43b959f7556f19e258f618b148a7c8bab1e41065bdf18c61fbb8a3c00fc551"
  },

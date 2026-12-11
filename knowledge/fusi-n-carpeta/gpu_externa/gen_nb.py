@@ -38,7 +38,7 @@ from estadistica import comparar, resumen_semillas
 load = lambda n: [json.loads(l) for l in open(os.path.join(PKG, "data", n))]
 train, val, test = load("train.jsonl"), load("val.jsonl"), load("test.jsonl")
 print({"train": len(train), "val": len(val), "test": len(test)})
-assert (len(train), len(val), len(test)) == (913, 217, 66)
+assert (len(train), len(val), len(test)) == (847, 137, 66)
 if MODO_PILOTO: train, val = train[:200], val[:40]""")
 code("""# 4. Dependencias (solo en GPU)
 import subprocess
