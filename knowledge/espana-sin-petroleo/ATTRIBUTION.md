@@ -18,10 +18,17 @@
 - **Datos de España (Estado miembro de la UE):** fuera de las excepciones comerciales que lista Eurostat para países no UE/AELC.
 - **Cambios introducidos:** ninguno en los valores. `eurostat_es` solo calcula una trayectoria lineal de reducción a partir de ellos. Esos cálculos son responsabilidad del autor del proyecto, no de Eurostat.
 
-### Contraste con la API en vivo (2026-12-11)
+### Actualización desde la API real (2026-12-11, 14:58 CET)
 
-- SHA-256 de la caché: `83b74c7d4901c961617d8adb501671dc620f627ba79debfe1428ebdfa6e954c3`
-- `petroleo_gae_ktep` (35 años) y `dependencia_petroleo_pct` (35 años): coinciden exactamente con la API.
-- `total_gae_ktep`: Eurostat publicó una revisión el 2026-12-10 que cambia 4 años (2021–2024, por ejemplo 2023: 125017,228 → 125291,688 ktep). La caché refleja la edición del 2026-08-27. Refrescarla es decisión del autor y está **PENDIENTE**.
+- Se ejecutó `eurostat_es.descargar()`, que descarga las 3 series de la API pública de Eurostat (*API dissemination 1.0*).
+- SHA-256 de la caché antes: `83b74c7d4901c961617d8adb501671dc620f627ba79debfe1428ebdfa6e954c3`
+- SHA-256 de la caché ahora: `354d588462f7fc442b22fcbffd8bda03b9230e6228b14dfedc8a3b637fe7f8b0`
+- Fechas de actualización que indica Eurostat en la caché: `nrg_bal_c` 2026-12-10T23:00:00+01:00; `nrg_ind_id` 2026-07-16T23:00:00+02:00.
+- `petroleo_gae_ktep`: 1990–2025 (36 años). Se añade 2025 = 63492,903 ktep.
+- `total_gae_ktep`: 1990–2025 (36 años). Se aplica la revisión del 2026-12-10: 2021 = 125654,301; 2022 = 128748,407; 2023 = 125291,688; 2024 = 128569,5 ktep. Se añade 2025 = 130138,367 ktep.
+- `dependencia_petroleo_pct`: 1990–2024 (35 años), sin cambios.
+- Contraste posterior: las 3 series coinciden exactamente con la API en vivo.
+- Nulos en el JSON: 0. La caché es local y git no la sigue.
+- Efecto: `run()` toma como año base el último disponible de `petroleo_gae_ktep`, que ahora es **2025** (antes 2024).
 
 Evidencia: E3 (fuente pública real, contrastada con la API oficial). No contiene datos simulados.
