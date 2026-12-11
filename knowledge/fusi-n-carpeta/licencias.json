@@ -108,7 +108,7 @@
     "Los adaptadores LoRA son obras derivadas: conservar aviso Apache-2.0 del modelo base al distribuir",
     "Revisión legal formal: PENDIENTE DE VERIFICACIÓN",
     "Mistral-7B-v0.3: licencia apache-2.0 solo en ficha HF; sin archivo LICENSE en el repo (HTTP 404) -> conservar copia del texto canónico Apache-2.0 al distribuir adaptadores (verificado 2026-12-11)",
-    "test.jsonl congelado contiene 2 pares de helioatlas-helio3 con licencia restrictiva: no redistribuir test.jsonl como CC BY 4.0 (PENDIENTE DE VERIFICACIÓN de decisión del titular)"
+    "test.jsonl: 2 pares de helioatlas-helio3 con licencia restrictiva; decisión del titular 2026-12-11: uso interno, sin redistribución pública como CC BY 4.0 hasta enmienda del prerregistro"
   ],
   "revision_legal_formal": "PENDIENTE DE VERIFICACIÓN",
   "dataset": {
@@ -124,13 +124,42 @@
       "omni-diagnostico-medico": "5 train (CC BY-NC-SA 4.0)",
       "destino": "data/retirados.jsonl, motivo licencia_restrictiva_grupo_c, bloqueados para futuras fusiones"
     },
-    "test_congelado": "data/test.jsonl conserva 2 pares de helioatlas-helio3 (todos los derechos reservados; patente en trámite) porque está congelado por prerregistro (sha256 0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5); uso solo como evaluación interna, no redistribuir test.jsonl bajo CC BY 4.0 sin decisión expresa del titular; cualquier cambio exige enmienda del prerregistro aprobada por Lázaro",
+    "test_congelado": "data/test.jsonl conserva 2 pares de helioatlas-helio3 (todos los derechos reservados; patente en trámite) por el prerregistro (sha256 0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5); decisión del titular 2026-12-11 [t88u]: uso interno de Lázaro López Paz; no se redistribuye públicamente como CC BY 4.0 sin enmienda posterior",
     "aprobacion": "Lázaro López Paz 2026-12-11 «Realizalo todo y qué quedé perfecto»",
     "sha256": {
       "train.jsonl": "795846cfa636b7e0e69405564cda00ac5dba5593e1e06be7b42017a5f1166910",
       "val.jsonl": "eb06c3b8f86e740e73b65b50561f8a47b6a2a2fcc04e7e5f75acfc51a142cfdd",
       "test.jsonl": "0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5",
       "simulados.jsonl": "282682cf3ee6be87e93507d04e6947ab87d6c439dd48e61666782878d77e2ae1"
+    }
+  },
+  "decision_titularidad_2026_12_11": {
+    "aprobacion": "Lázaro López Paz 2026-12-11 [t88u] «realízalo ya»",
+    "fecha": "2026-12-11",
+    "test_helioatlas": {
+      "pares": 2,
+      "proyecto": "helioatlas-helio3",
+      "estado": "uso interno del titular (Lázaro López Paz)",
+      "test_jsonl": "permanece congelado (sha256 0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5) para preservar el prerregistro",
+      "redistribucion": "test.jsonl no se redistribuye públicamente como CC BY 4.0 sin enmienda posterior del prerregistro aprobada por el titular",
+      "nota_paquete_gpu": "el zip GPU incluye data/test.jsonl para evaluación interna; no publicar el zip ni test.jsonl abiertamente sin esa enmienda"
+    },
+    "api_seguridad_postcuantica": {
+      "pares": 3,
+      "licencia_pares": "CC BY 4.0",
+      "motivo": "pares documentales derivados de su propio repositorio (código Apache-2.0); el titular confirma CC BY 4.0 para los pares, el código del repositorio mantiene Apache-2.0",
+      "evidencia": "knowledge/api-seguridad-postcuantica/LICENSE: Copyright 2026 Lázaro López Paz, Apache License 2.0"
+    },
+    "marcador_tu_nombre": {
+      "estado": "abierto: corrección pendiente en el original de Drive",
+      "archivo_exacto_en_disco": "knowledge/logarithmus-biologicus-quanticus/docs/Logarithmus_Biologicus_Quanticus_v2.0.md",
+      "linea": 9,
+      "texto": "[Tu nombre] Tu afiliación¿Tu afiliación",
+      "formato": ".md extraído automáticamente de un PDF",
+      "original_a_corregir": "Logarithmus_Biologicus_Quanticus_v2.0.pdf (en Drive; no está en el disco del box; README del proyecto, línea 16)",
+      "sha256_md": "ab68540645d7d8ecf47af5f187497d298f12c85e1f8d59e1b2dcdf0dd97b1091",
+      "otros_archivos_con_marcador": "ninguno en knowledge/lecn-llp-evolucion-cuantica; su docs/LOGARITHMUS_BIOLOGICUS_QUANTICUS_v2.0.docx.md es otra versión (sha256 f480857612edcb57e20170b48e4f58bf936890110bf94c0ee1aeeaef224cf20d) que nombra a Lázaro López Paz y a Deepseek como autores: la IA debe figurar como asistencia, no como autora",
+      "accion_para_lazaro": "corregir el autor en el PDF original de Drive (Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA) y volver a exportar a .md; no se tocó la carpeta ajena del repo"
     }
   }
 }

@@ -71,7 +71,7 @@
     "2026-10-30 12:52 Madrid: activación LLP FUSIÓN IA; Gateway LLP solo transporte; handoffs en modo prueba",
     "2026-12-11 Lázaro aprueba en chat («Realizalo todo») las mejoras locales de P003: bloqueo de retirados en merge_pares.py, originalidad/estado/licencias, regenerar paquete GPU, relevo de proyectos y commit local solo de knowledge/fusi-n-carpeta/; sin push, sin publicar, sin entrenar 7B"
   ],
-  "proximo_paso": "decisión de Lázaro sobre los 2 pares de helioatlas en test congelado (enmienda del prerregistro o uso solo interno), corregir cero-a-amoniaco y GPU externa/entrenamiento 7B con aprobación",
+  "proximo_paso": "Lázaro: corregir el autor «[Tu nombre]» en el PDF original de Logarithmus v2.0 (Drive); entrenamiento 7B solo en GPU externa con su aprobación (paquete en Drive); enmienda del prerregistro para publicar test.jsonl si se desea",
   "smoke_run_aprobacion": {
     "modelo": "HuggingFaceTB/SmolLM2-135M-Instruct",
     "adaptador": "adapters/smoke_lowmem",
@@ -170,12 +170,42 @@
     },
     "paquete_gpu": {
       "zip": "/workspace/gpu_externa_pkg/agsgpt_lora_pkg.zip",
-      "sha256": "5e48f7e43c87a9bba67c7796aca7a5b3edb7560eb409a7bb601ba23e3190946e",
+      "sha256": "5972aec945151ea36df48a83dd9f8a5bd4e5d52a667c475da6cad18f133e6e46",
       "archivos": 15,
       "recuentos": "train 847, val 137, test 66, sin_respuesta 100",
-      "verificacion": "SHA256SUMS OK; celdas 0-3 sin GPU OK; 0 correos reales (solo falso positivo st.cache)"
+      "verificacion": "SHA256SUMS OK; celdas 0-3 sin GPU OK; 0 correos reales (solo falso positivo st.cache)",
+      "actualizacion": "2026-12-11 17:22 (Madrid): licencias.json con decisión de titularidad [t88u]; SHA256SUMS y celdas 0-3 OK; sha256 anterior 5e48f7e43c87a9bba67c7796aca7a5b3edb7560eb409a7bb601ba23e3190946e"
     },
     "tests": "429 passed, 1 skipped (fusi-n-carpeta/tests + test_v36 + test_near_dup + test_lora); test de normalización ajustado para «ı» no reversible",
     "merge_pares": "fecha con zona Europe/Madrid (antes +02:00 fijo)"
+  },
+  "decision_titularidad_2026_12_11": {
+    "aprobacion": "Lázaro López Paz 2026-12-11 [t88u] «realízalo ya»",
+    "fecha": "2026-12-11",
+    "test_helioatlas": {
+      "pares": 2,
+      "proyecto": "helioatlas-helio3",
+      "estado": "uso interno del titular (Lázaro López Paz)",
+      "test_jsonl": "permanece congelado (sha256 0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5) para preservar el prerregistro",
+      "redistribucion": "test.jsonl no se redistribuye públicamente como CC BY 4.0 sin enmienda posterior del prerregistro aprobada por el titular",
+      "nota_paquete_gpu": "el zip GPU incluye data/test.jsonl para evaluación interna; no publicar el zip ni test.jsonl abiertamente sin esa enmienda"
+    },
+    "api_seguridad_postcuantica": {
+      "pares": 3,
+      "licencia_pares": "CC BY 4.0",
+      "motivo": "pares documentales derivados de su propio repositorio (código Apache-2.0); el titular confirma CC BY 4.0 para los pares, el código del repositorio mantiene Apache-2.0",
+      "evidencia": "knowledge/api-seguridad-postcuantica/LICENSE: Copyright 2026 Lázaro López Paz, Apache License 2.0"
+    },
+    "marcador_tu_nombre": {
+      "estado": "abierto: corrección pendiente en el original de Drive",
+      "archivo_exacto_en_disco": "knowledge/logarithmus-biologicus-quanticus/docs/Logarithmus_Biologicus_Quanticus_v2.0.md",
+      "linea": 9,
+      "texto": "[Tu nombre] Tu afiliación¿Tu afiliación",
+      "formato": ".md extraído automáticamente de un PDF",
+      "original_a_corregir": "Logarithmus_Biologicus_Quanticus_v2.0.pdf (en Drive; no está en el disco del box; README del proyecto, línea 16)",
+      "sha256_md": "ab68540645d7d8ecf47af5f187497d298f12c85e1f8d59e1b2dcdf0dd97b1091",
+      "otros_archivos_con_marcador": "ninguno en knowledge/lecn-llp-evolucion-cuantica; su docs/LOGARITHMUS_BIOLOGICUS_QUANTICUS_v2.0.docx.md es otra versión (sha256 f480857612edcb57e20170b48e4f58bf936890110bf94c0ee1aeeaef224cf20d) que nombra a Lázaro López Paz y a Deepseek como autores: la IA debe figurar como asistencia, no como autora",
+      "accion_para_lazaro": "corregir el autor en el PDF original de Drive (Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA) y volver a exportar a .md; no se tocó la carpeta ajena del repo"
+    }
   }
 }
