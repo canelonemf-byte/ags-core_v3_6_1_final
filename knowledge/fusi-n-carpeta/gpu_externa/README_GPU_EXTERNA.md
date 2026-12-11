@@ -7,7 +7,7 @@ Textos CC BY 4.0 · Código MIT. Estado: **preparado, no ejecutado** (evidencia 
 Un "cuaderno" (piloto_qlora.ipynb) que, en un ordenador de internet con tarjeta gráfica gratuita, enseña a dos modelos (Qwen2.5-7B y Mistral-7B-v0.3) con tus fichas y luego les pone el examen bloqueado de 66 preguntas. Antes de corregir comprueba la huella digital del examen; si alguien lo hubiera cambiado, se para.
 
 ## Qué necesitas subir
-Un solo archivo: `agsgpt_lora_pkg.zip` (está en `/workspace/gpu_externa_pkg/`). Contiene las fichas (estudio 889, repaso 200, examen 66, preguntas sin respuesta 100), dos programas pequeños de corrección y estadística, el protocolo y las licencias. No lleva contraseñas, claves ni fichas simuladas.
+Un solo archivo: `agsgpt_lora_pkg.zip` (está en `/workspace/gpu_externa_pkg/`). Contiene las fichas (estudio 913, repaso 217, examen 66, preguntas sin respuesta 100), dos programas pequeños de corrección y estadística, el protocolo, `configs/lora.yaml` y las licencias (`licencias.json`, actualizado el 2026-12-11). No lleva contraseñas, claves ni fichas simuladas.
 Huella del zip (SHA256): ver `agsgpt_lora_pkg.zip.sha256`.
 
 ## Opción A: Kaggle (recomendada)
@@ -36,7 +36,7 @@ Huella del zip (SHA256): ver `agsgpt_lora_pkg.zip.sha256`.
 
 ## Cuánto tarda (ESTIMACIÓN, no medida)
 - Modo piloto (1 modelo, 1 semilla, 200 fichas, 1 vuelta, examen base + LoRA): **≈1–2 h** en T4/P100. ESTIMACIÓN.
-- Protocolo completo (2 modelos × 3 semillas × 3 vueltas × 889 fichas + exámenes): **≈20–40 h** en total. ESTIMACIÓN. No cabe en una sesión de 12 h: habría que hacerlo por partes (un modelo/semilla por sesión, cambiando `MODELOS` y `SEMILLAS`).
+- Protocolo completo (2 modelos × 3 semillas × 3 vueltas × 913 fichas + exámenes): **≈20–40 h** en total. ESTIMACIÓN. No cabe en una sesión de 12 h: habría que hacerlo por partes (un modelo/semilla por sesión, cambiando `MODELOS` y `SEMILLAS`).
 - Con el piloto mediremos el tiempo real y corregiremos esta estimación.
 
 ## Detalles técnicos que conviene saber
@@ -46,9 +46,10 @@ Huella del zip (SHA256): ver `agsgpt_lora_pkg.zip.sha256`.
 - Los modelos base (Qwen2.5-7B, Mistral-7B-v0.3) son modelos sin plantilla de chat; el cuaderno usa la del modelo si existe y si no un formato simple "### Instrucción / ### Respuesta" (desviación menor respecto al protocolo, a anotar).
 - El piloto es **E2 (no confirmatorio)**. Solo el protocolo completo cuenta como resultado.
 
-## Licencias de los modelos (Hugging Face, consultado 05-11-2026)
-- Qwen/Qwen2.5-7B: Apache-2.0 (etiqueta de la API de HF, no restringido).
-- mistralai/Mistral-7B-v0.3: Apache-2.0 (etiqueta de la API de HF, no restringido). El archivo LICENSE del repo daba 404 antes: el texto completo sigue PENDIENTE DE VERIFICACIÓN.
+## Licencias de los modelos (Hugging Face, consultado 2026-12-11)
+- Qwen/Qwen2.5-7B: Apache-2.0 (YAML de la ficha y etiqueta de la API de HF, no restringido). El archivo LICENSE del repo existe (HTTP 200).
+- mistralai/Mistral-7B-v0.3: Apache-2.0 (YAML de la ficha `license: apache-2.0` y etiqueta de la API de HF, no restringido). El repo HF **no tiene archivo LICENSE propio** (HTTP 404): se aplica el texto canónico de Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0.txt). Revisión legal formal: PENDIENTE DE VERIFICACIÓN.
+- Los adaptadores LoRA son obras derivadas: conservar el aviso Apache-2.0 del modelo base al distribuirlos.
 
 ## Reglas
 Nada de esto se ejecuta sin tu permiso expreso. No se publica nada: dataset y cuaderno privados.

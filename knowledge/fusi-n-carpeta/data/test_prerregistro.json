@@ -1,0 +1,16 @@
+{
+ "meta": {
+  "fecha": "2026-10-21",
+  "autor": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
+  "decision": "Opción A aprobada por Lázaro 2026-10-21: test congelado en los 66 pares originales"
+ },
+ "test_sha256": "0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5",
+ "test_pares": 66,
+ "nota": "hash original no se registró antes de la fusión 09:22-09:28; se fija ahora a partir de las 66 primeras líneas (origen original, previas al append de merge_pares)",
+ "movidos": {
+  "fuente": "knowledge/remplast-q/fuentes_cc_by/01_revision_tratamiento/revision_tratamiento_microplasticos.md",
+  "pares": 27,
+  "destino": "val",
+  "regla": "sha256('42:trainval:'+fuente)%9 -> <8 train, si no val; resultado 8"
+ }
+}

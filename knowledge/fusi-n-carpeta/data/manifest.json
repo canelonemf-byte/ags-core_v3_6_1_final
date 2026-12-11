@@ -15,14 +15,14 @@
  ],
  "splits": {
   "train": {
-   "pares": 912,
-   "documentos": 216,
-   "sha256": "6ba2644aac45e55eae45ef23e7d5a2a4f29c66e92cf3c21d652c8115970a8f38"
+   "pares": 913,
+   "documentos": 217,
+   "sha256": "e1e55ae29b20fccaa121d9e7cabd25b69e1ca562ccb64da583e5d107a7d924d2"
   },
   "val": {
    "pares": 217,
    "documentos": 32,
-   "sha256": "3eb4eb249736615e0b212fab75dae78cb1d4b817128c873265eeffcd4756c1c7"
+   "sha256": "5b4db7ff329ab095324e026e327bee3c3a14a2649320e93e4ea46820bf6aa320"
   },
   "test": {
    "pares": 66,
@@ -30,7 +30,7 @@
    "sha256": "0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5"
   }
  },
- "total_pares": 1195,
+ "total_pares": 1196,
  "por_fuente": {
   "/workspace/knowledge/oraculo/matematicas/pares_matematicas.jsonl#AL-01": {
    "split": "train",
@@ -375,6 +375,10 @@
   "knowledge/gravedad/registro_evidencia.json": {
    "split": "val",
    "pares": 7
+  },
+  "knowledge/gravedad/relacion_mei_rit.md": {
+   "split": "train",
+   "pares": 1
   },
   "knowledge/helio3-fusion-qmc-h3/README.md": {
    "split": "train",
@@ -1113,22 +1117,22 @@
    "pares": 1
   }
  },
- "fecha": "2026-11-06T15:04+02:00",
+ "fecha": "2026-11-16T11:50+02:00",
  "ultima_fusion": {
-  "fecha": "2026-11-06T15:04+02:00",
+  "fecha": "2026-11-16T11:50+02:00",
   "archivos_encontrados": [
-   "/workspace/knowledge/oraculo/lora_pares.jsonl"
+   "knowledge/omniscience/lora_pares.jsonl"
   ],
-  "pares_leidos": 50,
-  "pares_nuevos": 40,
+  "pares_leidos": 239,
+  "pares_nuevos": 0,
   "nuevos_por_split": {
-   "train": 23,
-   "val": 17,
+   "train": 0,
+   "val": 0,
    "test": 0
   },
-  "simulados_nuevos": 6,
-  "duplicados": 0,
-  "rechazados": 4,
+  "simulados_nuevos": 49,
+  "duplicados": 190,
+  "rechazados": 0,
   "datos_reescritos": true
  },
  "test_prerregistrado": {
@@ -1137,25 +1141,25 @@
   "congelado": true
  },
  "simulados": {
-  "pares": 163,
-  "documentos": 37,
-  "sha256": "52eaee3b90c553627214e4a1a84606b6bf15b411a6715ad8610986aeec0ac451",
+  "pares": 255,
+  "documentos": 47,
+  "sha256": "282682cf3ee6be87e93507d04e6947ab87d6c439dd48e61666782878d77e2ae1",
   "por_split_origen": {
-   "train": 146,
-   "val": 17
+   "train": 204,
+   "val": 51
   },
   "decision": "excluir simulados de train/val/test (Lázaro, 2026-10-21)"
  },
  "archivos_sha256": {
-  "rechazados.jsonl": "d60fed478b543d61fd4f32e7d1203cf0e3f199896833ee8599118da0023e2415",
-  "retirados.jsonl": "00d9ef13a33d7991181ee72e70521198cebd640222699660ced5a543f9ca78d6",
-  "simulados.jsonl": "52eaee3b90c553627214e4a1a84606b6bf15b411a6715ad8610986aeec0ac451",
+  "rechazados.jsonl": "63a306c27c5eae20c1ffb8d59f9b3721487450e20485bd1367ff7094c36409da",
+  "retirados.jsonl": "2024dc09231652d54324c07762ba483c77d0b15074fb7d112a34b77c649c389f",
+  "simulados.jsonl": "282682cf3ee6be87e93507d04e6947ab87d6c439dd48e61666782878d77e2ae1",
   "sin_respuesta.jsonl": "fe53a5624aeb9f33cc91ab047c89ac7f5c9c4a8c4075d2b4f70df8c38ca95e8d",
   "sin_respuesta_retirados.jsonl": "50fb14089b4ebb722b08f23acfcd53690768eb16944e1eabf5dae2c6d83a4733",
   "sin_respuesta_v1.jsonl": "64f6863b90be2a24d1a36299fd7bf9ac8d89e8956bbe316701371b473825365e",
   "test.jsonl": "0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5",
-  "train.jsonl": "6ba2644aac45e55eae45ef23e7d5a2a4f29c66e92cf3c21d652c8115970a8f38",
-  "val.jsonl": "3eb4eb249736615e0b212fab75dae78cb1d4b817128c873265eeffcd4756c1c7",
+  "train.jsonl": "e1e55ae29b20fccaa121d9e7cabd25b69e1ca562ccb64da583e5d107a7d924d2",
+  "val.jsonl": "5b4db7ff329ab095324e026e327bee3c3a14a2649320e93e4ea46820bf6aa320",
   "test_prerregistro.json": "f3d914df2964bb7a8ce1f14a87e0404e6be6012bb21439390c1fa6feec501ea5",
   "test_ampliado_reserva.json": "4c43b959f7556f19e258f618b148a7c8bab1e41065bdf18c61fbb8a3c00fc551"
  },
@@ -1167,6 +1171,12 @@
     "train": "f569d8f33510460ece5602d3b9ad2866eff9f6df36795964dae2a80823492ca4",
     "val": "48a579c0fd88cbaacc4b7bdf755864f69c17a033bf6d4db91fd781798ac37145"
    }
+  },
+  {
+   "fecha": "2026-11-16T10:22+01:00",
+   "cambio": "manifiesto actualizado a 206 simulados (+9 OMNISCIENCE C-VIB-004/005/006 añadidos por el Jefe de gabinete el 2026-11-13)",
+   "aprobacion": "Lázaro 2026-11-13 «Realizalo todo» en el chat del Jefe de gabinete (verificado en el transcript)",
+   "autor": "FUSIÓN IA Agent"
   }
  ],
  "sin_respuesta": {

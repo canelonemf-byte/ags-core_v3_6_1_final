@@ -21,3 +21,5 @@ Ejemplo:
 ```
 
 Proceso: dedup exacto (id) y normalizado (sha256 de instruction+response en minúsculas NFKC y espacios colapsados). Los items existentes nunca se mueven; una fuente ya presente conserva su split; una fuente nueva va a train/val/test por sha256(`42:<fuente>`) mod 100 (80/10/10). Rechazos con motivo en `data/rechazados.jsonl` (se regenera en cada ejecución). `data/manifest_prev.json` = manifest anterior.
+
+Retirados (2026-12-11): `scripts/merge_pares.py` bloquea con motivo `retirado_bloqueado` cualquier par cuyo `id`, hash normalizado de instruction+response (aunque cambie `fuente`) o Jaccard de shingles >= 0,85 coincida con `data/retirados.jsonl`; se evalúa antes del dedup y nunca se acepta.

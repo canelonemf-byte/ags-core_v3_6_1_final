@@ -8,6 +8,7 @@
 - SIMULADOS (Lázaro, 2026-10-21): pares simulado=true -> data/simulados.jsonl (split_origen), nunca a train/val/test
 - NEAR-DUP (2026-10-21): Jaccard de shingles de 5 caracteres (Python puro) >= 0.85 contra train/val/test/simulados -> rechazado near_dup (test siempre)
 - RETIRADOS: data/retirados.jsonl (par completo + motivo) se copia a rechazados.jsonl en cada ejecución
+- BLOQUEO DE RETIRADOS (2026-12-11, aprobado por Lázaro): un par de entrada cuyo id, hash normalizado de instruction+response (independiente de la ruta `fuente`) o Jaccard de shingles >= 0.85 coincida con un retirado se rechaza con motivo `retirado_bloqueado` y nunca se acepta
 - Reescribe data/*.jsonl solo si hay pares nuevos válidos; manifest siempre actualizado (backup en manifest_prev.json)
 Autor: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA. Licencia MIT."""
 import hashlib, json, re, shutil, sys, unicodedata
@@ -111,6 +112,33 @@ def load(sp):
     f = DATA / f"{sp}.jsonl"
     return [json.loads(l) for l in f.read_text().splitlines() if l.strip()] if f.exists() else []
 
+def load_retirados():
+    """2026-12-11: conjuntos de bloqueo a partir de data/retirados.jsonl (id, hash normalizado y shingles del par retirado)."""
+    ids, hashes, shs = {}, {}, []
+    for x in load("retirados"):
+        p = x.get("par") or {}
+        mid = x.get("id_origen") or p.get("id") or ""
+        if p.get("id"): ids[p["id"]] = mid
+        if x.get("id_origen"): ids[x["id_origen"]] = mid
+        if p.get("instruction") and p.get("response"):
+            hashes[nhash(p["instruction"], p["response"])] = mid
+            shs.append((mid, shingles(p["instruction"], p["response"])))
+    return ids, hashes, shs
+
+def check_retirado(r, pid, h, sh, ret):
+    """Devuelve (criterio, id_retirado, jaccard) si el par coincide con un retirado; si no, None."""
+    ids, hashes, shs = ret
+    for k in (pid, str(r.get("id", ""))):
+        if k and k in ids: return ("id", ids[k], 1.0)
+    if h in hashes: return ("hash_normalizado", hashes[h], 1.0)
+    n = len(sh)
+    for mid, other in shs:
+        m = len(other)
+        if m and n and min(n, m) / max(n, m) >= NEAR_DUP:
+            j = jaccard(sh, other)
+            if j >= NEAR_DUP: return ("jaccard", mid, round(j, 4))
+    return None
+
 def check_test():
     got = hashlib.sha256((DATA / "test.jsonl").read_bytes()).hexdigest()
     if got != TEST_SHA256:
@@ -156,6 +184,7 @@ def main():
     index += [(x["id"], sp, shingles(x["instruction"], x["response"])) for sp, rows in data.items() for x in rows]
     index += [(x["id"], "simulados", shingles(x["instruction"], x["response"])) for x in load("simulados")]
     orig = {}
+    ret_block = load_retirados()
     files = sorted((ROOT / "knowledge").glob("*/lora_pares.jsonl"))
     files = [f for f in files if f.parent.name != HERE.name]
     if a.input: files = [Path(x).resolve() for x in a.input]
@@ -163,7 +192,7 @@ def main():
     nuevos = {sp: [] for sp in SPLITS}; sim_new = []; rech = []; dup = 0; leidos = 0
     for f in files:
         proy = f.parent.name
-        o = orig.setdefault(proy, {"leidos": 0, "aceptados": 0, "simulados": 0, "dup_exacto": 0, "near_dup": 0, "rechazados_esquema": 0})
+        o = orig.setdefault(proy, {"leidos": 0, "aceptados": 0, "simulados": 0, "dup_exacto": 0, "near_dup": 0, "rechazados_esquema": 0, "retirado_bloqueado": 0})
         for i, l in enumerate(f.read_text(errors="ignore").splitlines(), 1):
             if not l.strip(): continue
             leidos += 1; o["leidos"] += 1
@@ -180,8 +209,12 @@ def main():
                 rech.append({**ref, "motivo": "fuente_reservada_test_ampliado", "id_origen": str(r.get("id", ""))}); continue
             h = nhash(r["instruction"], r["response"])
             pid = hashlib.sha256((r["fuente"] + h).encode()).hexdigest()[:16]
-            if pid in ids or h in hashes: dup += 1; o["dup_exacto"] += 1; continue
             sh = shingles(r["instruction"], r["response"])
+            hit = check_retirado(r, pid, h, sh, ret_block)  # 2026-12-11: antes del dedup; independiente de la ruta `fuente`
+            if hit:
+                o["retirado_bloqueado"] += 1
+                rech.append({**ref, "motivo": "retirado_bloqueado", "criterio": hit[0], "id_retirado": hit[1], "jaccard": hit[2], "id_origen": str(r.get("id", ""))}); continue
+            if pid in ids or h in hashes: dup += 1; o["dup_exacto"] += 1; continue
             j, mid, msp = best_match(sh, index)
             if j >= NEAR_DUP:  # incluye siempre near-dups de test
                 o["near_dup"] += 1
@@ -251,7 +284,7 @@ def main():
                             "simulados_nuevos": len(sim_new), "duplicados": dup, "rechazados": len(rech), "datos_reescritos": bool(n_new or sim_new)}
     check_test()
     man["test_prerregistrado"] = {"sha256": TEST_SHA256, "coincide": True, "congelado": True}
-    tot = {k: sum(v[k] for v in orig.values()) for k in ("leidos", "aceptados", "simulados", "dup_exacto", "near_dup", "rechazados_esquema")}
+    tot = {k: sum(v[k] for v in orig.values()) for k in ("leidos", "aceptados", "simulados", "dup_exacto", "near_dup", "rechazados_esquema", "retirado_bloqueado")}
     (DATA / "originalidad.json").write_text(json.dumps({
         "meta": {"fecha": now[:10], "autor": AUTOR, "licencia": "CC BY 4.0", "metodo": f"jaccard_shingles_{SHINGLE_K}_caracteres_python_puro", "umbral": NEAR_DUP},
         "objetivo": "medir originalidad de pares de agentes frente a train/val/test/simulados",

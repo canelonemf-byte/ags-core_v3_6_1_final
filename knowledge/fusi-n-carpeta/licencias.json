@@ -2,7 +2,9 @@
  "meta": {
   "fecha_verificacion": "2026-10-21",
   "metodo": "campo cardData.license de la API pública de Hugging Face (ficha del modelo); 2026-10-21 14:00 (Madrid): API HF (tags/cardData) + API GitHub /license + README oficiales",
-  "autor": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA"
+  "autor": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
+  "fecha_ultima_verificacion": "2026-12-11",
+  "verificacion_2026_12_11": "API pública HF (cardData/tags/siblings), README.md crudo (cabecera YAML) y /resolve/main/LICENSE de Qwen/Qwen2.5-7B y mistralai/Mistral-7B-v0.3; consultas de solo lectura el 2026-12-11 (Europe/Madrid)"
  },
  "modelos": [
   {
@@ -24,7 +26,21 @@
    "verificacion_2026_10_21": "API HF: tag license:apache-2.0 y cardData.license=apache-2.0; gated=false; sin archivo LICENSE en el repo HF. Texto completo PENDIENTE DE VERIFICACIÓN (estándar Apache-2.0: https://www.apache.org/licenses/LICENSE-2.0)",
    "verificacion_2026_10_21_1410": "API HF solo lectura: cardData.license=apache-2.0, gated=false, sha caa1feb0e54d415e2df31207e5f4e273e33509b1, lastModified 2025-07-24; siblings sin LICENSE; /resolve/main/LICENSE -> HTTP 404. Texto completo sigue PENDIENTE DE VERIFICACIÓN",
    "verificacion_2026_10_26": "API HF https://huggingface.co/api/models/mistralai/Mistral-7B-v0.3: cardData.license=apache-2.0, gated=false, sha caa1feb0; /resolve/main/LICENSE 404. Texto aplicable: Apache License 2.0 canónico https://www.apache.org/licenses/LICENSE-2.0 (HTTP 200)",
-   "estado": "verificado_ficha_hf"
+   "estado": "verificado_ficha_hf_sin_LICENSE_propio",
+   "verificacion_2026_12_11": {
+    "cardData_license": "apache-2.0",
+    "yaml_readme": "license: apache-2.0",
+    "tags": [
+     "license:apache-2.0"
+    ],
+    "gated": false,
+    "sha": "caa1feb0e54d415e2df31207e5f4e273e33509b1",
+    "lastModified": "2025-07-24T16:42:40.000Z",
+    "archivo_LICENSE_en_repo": false,
+    "resolve_main_LICENSE_http": 404,
+    "texto_aplicable": "Apache License 2.0 canónico https://www.apache.org/licenses/LICENSE-2.0.txt (HTTP 200)",
+    "nota": "la ficha enlaza la política de privacidad de Mistral (extra_gated_description) pero no declara otra licencia; sin LICENSE independiente en la raíz del repo HF"
+   }
   },
   {
    "id": "Qwen/Qwen2.5-7B",
@@ -34,7 +50,20 @@
    "license_link": "https://huggingface.co/Qwen/Qwen2.5-7B/blob/main/LICENSE",
    "nota": "Confirmado en la ficha. Otros tamaños de Qwen2.5 (p.ej. 3B, 72B) tienen licencias distintas: PENDIENTE DE VERIFICACIÓN por tamaño.",
    "verificacion_2026_10_26": "API HF: cardData.license=apache-2.0, gated=false, sha d1497293; /resolve/main/LICENSE HTTP 200",
-   "estado": "verificado_ficha_y_license_hf"
+   "estado": "verificado_ficha_y_license_hf",
+   "verificacion_2026_12_11": {
+    "cardData_license": "apache-2.0",
+    "tags": [
+     "license:apache-2.0"
+    ],
+    "gated": false,
+    "sha": "d149729398750b98c0af14eb82c78cfe92750796",
+    "lastModified": "2024-09-25T12:32:32.000Z",
+    "license_link": "https://huggingface.co/Qwen/Qwen2.5-7B/blob/main/LICENSE",
+    "archivo_LICENSE_en_repo": true,
+    "resolve_main_LICENSE_http": 200,
+    "LICENSE_contenido": "Apache License Version 2.0, January 2004 (sha256 832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e)"
+   }
   },
   {
    "id": "Qwen/Qwen2.5-0.5B-Instruct",
@@ -77,6 +106,8 @@
  ],
  "riesgos": [
   "Los adaptadores LoRA son obras derivadas: conservar aviso Apache-2.0 del modelo base al distribuir",
-  "Revisión legal formal: PENDIENTE DE VERIFICACIÓN"
- ]
+  "Revisión legal formal: PENDIENTE DE VERIFICACIÓN",
+  "Mistral-7B-v0.3: licencia apache-2.0 solo en ficha HF; sin archivo LICENSE en el repo (HTTP 404) -> conservar copia del texto canónico Apache-2.0 al distribuir adaptadores (verificado 2026-12-11)"
+ ],
+ "revision_legal_formal": "PENDIENTE DE VERIFICACIÓN"
 }

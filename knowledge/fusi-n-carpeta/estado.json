@@ -1,13 +1,20 @@
 {
   "meta": {
     "proyecto": "fusion_ia_agsgpt_lora",
-    "fecha": "2026-11-01",
+    "fecha": "2026-12-11",
     "autor": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
-    "evidencia": "E0 FUSIÓN IA / E2_smoke_minimo AGsGPT+LoRA (pipeline; sin mejora medible); verificación stack E3_software",
-    "ultima_verificacion": "2026-11-06 18:45 Europe/Madrid"
+    "evidencia": "E0 FUSIÓN IA / E1 protocolo prerregistrado / E2_smoke_minimo AGsGPT+LoRA (SmolLM2-135M, 0 % LLP válido en base y LoRA, n=20; sin mejora medible) / E3_software verificación local; 7B (Qwen2.5-7B, Mistral-7B-v0.3): E0, sin adaptadores ni entrenamiento",
+    "ultima_verificacion": "2026-12-11 13:20 Europe/Madrid"
   },
   "objetivo": "E1 a E2: experimento LoRA reproducible y medido",
   "datos_clave": [
+    "2026-12-11 verificado en disco: train 913 (e1e55ae29b20fccaa121d9e7cabd25b69e1ca562ccb64da583e5d107a7d924d2), val 217 (5b4db7ff329ab095324e026e327bee3c3a14a2649320e93e4ea46820bf6aa320), test 66 (0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5, congelado, coincide con el prerregistro), simulados 255 (282682cf3ee6be87e93507d04e6947ab87d6c439dd48e61666782878d77e2ae1), manifest.json 5850a2939af5449c00eb006523ada10acc3d46e935fe408e5a73c645449775f0; archivos_sha256 del manifest coinciden; train/val/test/simulados sin cambios desde 2026-12-01",
+    "2026-12-11 merge_pares.py corregido: bloquea data/retirados.jsonl por id, hash normalizado de instruction+response (independiente de la ruta fuente) y Jaccard >= 0.85, con motivo retirado_bloqueado antes del dedup (sha256 script 01ce31c2a20a7f74dc039912b6cdced4a02f7b6510ee5a6c26c1a2d55327db12); dry-run por defecto (6 ficheros repo, 454 pares): 0 aceptados; dry-run --input /workspace/knowledge/gravedad/lora_pares.jsonl: 5 retirados bloqueados, 0 aceptados en train/val/test (siguen 26 simulados y 1 near_dup; no se fusiona); pruebas knowledge/fusi-n-carpeta/tests: 18 passed; tests repo test_v36/test_near_dup/test_lora: 41 passed, 1 skipped (venv /workspace/agsgpt/.venv)",
+    "2026-12-11 originalidad regenerada (data/originalidad.json sha256 2c2dc33797265d0b1e2caa60d63a9b421ad634d72016699ab835e42e8915b272): 0 casi duplicados >= 0.85 entre splits; máx. train-val 0.8468 (e8acb0714c1bc6f9 / 08e417399c58547d), train-test 0.748, val-test 0.5665, train-simulados 0.4079, val-simulados 0.7358, test-simulados 0.1645; casi duplicados intra-split informativos train 13, val 35, test 3, simulados 66; fuentes compartidas entre splits 0; simulados en train/val/test 0",
+    "2026-12-11 adaptadores: solo adapters/smoke_lowmem (SmolLM2-135M-Instruct, r 8, alpha 16, E2_smoke_minimo); sin adaptadores 7B (E0); entrenamiento 7B NO aprobado",
+    "2026-12-11 licencias.json verificado (sha256 28e2b9632a3cb56641df09b9b61771366d52e05fb6e4ed0ebb9ee4f211401cf7): Qwen/Qwen2.5-7B apache-2.0, LICENSE en repo HTTP 200; mistralai/Mistral-7B-v0.3 apache-2.0 en YAML de la ficha, sin LICENSE en el repo (HTTP 404), texto canónico Apache-2.0; adaptadores LoRA = obras derivadas (conservar aviso Apache-2.0); revision_legal_formal PENDIENTE DE VERIFICACIÓN",
+    "2026-12-11 paquete GPU externo regenerado: /workspace/gpu_externa_pkg/agsgpt_lora_pkg.zip sha256 885edc713664096d902058ba967e51adf298f5dd40ee4e32212fc01483c87009; train 913 / val 217 / test 66 / sin_respuesta 100; incluye configs/lora.yaml y licencias.json; 0 correos reales (1 falso positivo st.cache en un texto de train); cuaderno asserta 913/217/66; zip anterior respaldado en /workspace/backups/fusi-n-carpeta/20261211_1305_pre_mejoras_p003",
+    "2026-12-11 relevo de los 50 directorios sin lora_pares.jsonl (solo lectura; excluidos nnc y fusi-n-carpeta del análisis de candidatos): 12 prioritarios con documentación sustantiva (md >= 25 KB), 14 secundarios (10-25 KB), 11 con documentación escasa (2-10 KB), 2 mínimos (llp_pack, memoria-cognitiva-ia), 7 esqueletos (3 ficheros, README < 1 KB), pruebas sin documentación y sarfatti excluido (obra de terceros); 62 de los 230 documentos fuente del manifest ya no existen en disco (mei-rit-propulsion 17, helioatlas-helio3 10, metanano-microbiota-quantum 9, quantumsynovia-metalub 9, peptidos-terapeuticos-ia 8, glyd-qsense 5, omni-diagnostico-medico 3, neuroglyq 1): trazabilidad de la fuente PENDIENTE DE VERIFICACIÓN",
     "verificación supervisor 2026-11-01 20:14 Europe/Madrid: services API:8000/UI:8501/UCS:8502/NNC:8080+8010 OK; NNC Vercel /health OK, /api/live ISS+MET+Kp REAL, OpenSky SIN_DATOS PENDIENTE (timeout); autopilot pid 39699 cola done=9551 pending=0; dataset train/val/test=889/200/66 +157 simulados; pytest 107 passed/1 skipped; UCS memoria 3128→3230 (+102 ingeridos, manifiesto omitió 2553); near_dup filtraciones_a_test=0, casi_entre_splits=2, test_intacto=true; git ahead 4 / behind 10; 9 pares simulados OMNISCIENCE en lora_pares.jsonl sin commit ni fusión; API reiniciada 20:12 para alinear AGS_API_KEY con data/api_key (sin exponer clave); sin push/train/publish",
     "activación LLP 2026-10-30 12:52 Madrid: ficha knowledge/llp_pack/proyectos/fusion-ia.json (schema llp.proyecto.v1.1, evidencia E0); gateway_llp=transporte_no_nucleo; handoffs modo prueba; UCS dry-run OK, ingesta real bloqueada (AGS_API_KEY ausente); ORÁCULO 40 pares e ítem 1beefb60f0b00499 sin aprobar; splits 889/200/66 +157 simulados; commit previo 2f89ee4; sin push ni 7B",
     "dataset 2026-10-30 10:46 Madrid: splits 889/200/66 + 157 simulados; +7 GRAVEDAD a val (aprobación Lázaro 09:44 vía Supervisor «Si fusióna»); 28 simulados de gravedad NO añadidos (restaurados desde backup 20261030_0945_pre_merge_gravedad); 1 near_dup excluido (línea 24, J=0.9049, id_coincidente 744936f2d1e1ba34); test sha 0937f06c…8ef5 intacto; val sha 65f6b7f61b403730b9cd2afd969e8a7b6a5145c81c923a2733a0f6632f512f67",
@@ -30,17 +37,24 @@
     "2026-11-06 verificado en disco tras push c5d9c9f (ORÁCULO +40 pares): train 912 / val 217 / test 66 / simulados 163; sha256 train 6ba2644a… y val 3eb4eb24… coinciden con manifest.json; test 0937f06c…8ef5 intacto; preflight_7b sha256_ok y test_congelado_ok; UCS memory_decay 3402 memorias"
   ],
   "tareas": [
-    "corregir fuente/proyecto de cero-a-amoniaco",
+    "corregir fuente/proyecto de cero-a-amoniaco (8 pares con fuente_no_existe: knowledge/cero-a/informe_v3.md)",
+    "decidir fusión de los 26 simulados de /workspace/knowledge/gravedad (excluidos el 2026-10-30)",
     "GPU y aprobación de entrenamiento 7B",
     "piloto con GPU para discordancia y n de test_ampliado",
-    "validar heurística de abstención v2 con salidas reales"
+    "validar heurística de abstención v2 con salidas reales",
+    "solicitar pares LoRA a los proyectos prioritarios sin lora_pares.jsonl",
+    "revisión legal formal de licencias (Mistral sin LICENSE propio)",
+    "revisar casi duplicados intra-split (13/35/3/66)"
   ],
   "riesgos": [
     "sin GPU en el box",
     "n_test=66: poca potencia estadística",
-    "licencia Mistral: Apache-2.0 declarada en ficha HF; repo sin LICENSE propio (se usa texto canónico ASF)",
     "confusión LoRA adaptadores vs LoRA radio NNC",
-    "test 1beefb60f0b00499 con solape 0.375 con README de cymaquantum en train (sin decisión)"
+    "test 1beefb60f0b00499 con solape 0.375 con README de cymaquantum en train (sin decisión)",
+    "licencia Mistral: Apache-2.0 solo en ficha HF; repo sin LICENSE propio (HTTP 404, verificado 2026-12-11); se usa el texto canónico ASF; revisión legal PENDIENTE DE VERIFICACIÓN",
+    "train-val máx. Jaccard 0.8468, cerca del umbral 0.85",
+    "git local adelantado de origin/main: dataset en GitHub (912/217/163) anterior al local (913/217/255); nada subido sin aprobación",
+    "62 de 230 documentos fuente del dataset (manifest por_fuente) no existen en el disco actual (retirada de copias del grupo C u otros): los pares siguen en train/val/test sin cambios, pero su fuente no es verificable localmente"
   ],
   "decisiones": [
     "Opción A 2026-10-21: test de 66 congelado",
@@ -54,9 +68,10 @@
     "2026-10-21 14:51 Lázaro: aprobada y aplicada la enmienda ORÁCULO completa (protocolo_comparacion.json enmienda_2026_10_21_oraculo); test.jsonl sin cambios",
     "2026-10-21 Lázaro: retirar train b6d4ab227f1389f3 (contaminacion_test con e5df021a5dbb40a3) y bloquear su ruta alternativa en merge_pares",
     "2026-10-21 Lázaro: retirar sin_respuesta dd86ea20047a5c33; sustituido por 8c6aed4bd864ac11 (isbn remplast-q, verificado ausente)",
-    "2026-10-30 12:52 Madrid: activación LLP FUSIÓN IA; Gateway LLP solo transporte; handoffs en modo prueba"
+    "2026-10-30 12:52 Madrid: activación LLP FUSIÓN IA; Gateway LLP solo transporte; handoffs en modo prueba",
+    "2026-12-11 Lázaro aprueba en chat («Realizalo todo») las mejoras locales de P003: bloqueo de retirados en merge_pares.py, originalidad/estado/licencias, regenerar paquete GPU, relevo de proyectos y commit local solo de knowledge/fusi-n-carpeta/; sin push, sin publicar, sin entrenar 7B"
   ],
-  "proximo_paso": "GPU y aprobación para el piloto (discordancia, n de test_ampliado); exportar AGS_API_KEY para UCS",
+  "proximo_paso": "aprobación de Lázaro para: push del commit local, fusión de los 26 simulados de GRAVEDAD, corregir cero-a-amoniaco, GPU/entrenamiento 7B y pares de proyectos prioritarios",
   "smoke_run_aprobacion": {
     "modelo": "HuggingFaceTB/SmolLM2-135M-Instruct",
     "adaptador": "adapters/smoke_lowmem",
@@ -73,5 +88,45 @@
     "licencia": "apache-2.0",
     "fuente": "https://huggingface.co/api/models/HuggingFaceTB/SmolLM2-135M-Instruct",
     "nota": "cardData.license=apache-2.0 en ficha HF (consultado 2026-10-21); el repo no incluye archivo LICENSE propio: texto completo PENDIENTE DE VERIFICACIÓN"
+  },
+  "verificacion_2026_12_11": {
+    "autoria": "Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA",
+    "licencias_propias": {
+      "codigo": "MIT",
+      "documentos_y_dataset": "CC BY 4.0"
+    },
+    "splits": {
+      "train": {
+        "pares": 913,
+        "sha256": "e1e55ae29b20fccaa121d9e7cabd25b69e1ca562ccb64da583e5d107a7d924d2"
+      },
+      "val": {
+        "pares": 217,
+        "sha256": "5b4db7ff329ab095324e026e327bee3c3a14a2649320e93e4ea46820bf6aa320"
+      },
+      "test": {
+        "pares": 66,
+        "sha256": "0937f06c329f1744f22570dab347aca26fa487c771356027b9bdead33e6f8ef5",
+        "congelado": true
+      },
+      "simulados": {
+        "pares": 255,
+        "sha256": "282682cf3ee6be87e93507d04e6947ab87d6c439dd48e61666782878d77e2ae1"
+      }
+    },
+    "manifest_sha256": "5850a2939af5449c00eb006523ada10acc3d46e935fe408e5a73c645449775f0",
+    "originalidad_sha256": "2c2dc33797265d0b1e2caa60d63a9b421ad634d72016699ab835e42e8915b272",
+    "merge_pares_sha256": "01ce31c2a20a7f74dc039912b6cdced4a02f7b6510ee5a6c26c1a2d55327db12",
+    "merge_pares": "retirados bloqueados (id, hash normalizado, Jaccard >= 0.85)",
+    "adaptadores": {
+      "smoke_lowmem": "E2_smoke_minimo",
+      "7b": "E0 sin adaptadores"
+    },
+    "licencias_modelos": {
+      "Qwen/Qwen2.5-7B": "apache-2.0; LICENSE HTTP 200",
+      "mistralai/Mistral-7B-v0.3": "apache-2.0 en ficha; sin LICENSE (HTTP 404)",
+      "revision_legal_formal": "PENDIENTE DE VERIFICACIÓN"
+    },
+    "paquete_gpu_sha256": "885edc713664096d902058ba967e51adf298f5dd40ee4e32212fc01483c87009"
   }
 }
