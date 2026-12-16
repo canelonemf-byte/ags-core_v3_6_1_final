@@ -49,6 +49,7 @@ ui/
 
 ```bash
 pip install -r requirements.txt          # pruebas: pip install -r requirements-dev.txt
+pip install -r requirements-proxy.txt    # opcional: proxy LiteLLM :4000 (ver requirements-proxy.txt)
 ```
 
 ## Operación (puertos y recuperación)

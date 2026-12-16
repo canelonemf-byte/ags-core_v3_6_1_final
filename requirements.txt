@@ -13,11 +13,12 @@ scikit-learn>=1.4
 streamlit>=1.38,<2
 pyyaml>=6
 
-# Proxy LLM (Grok + Gemini). Opcional si solo usas agentes locales.
-litellm[proxy]>=1.50,<1.104
-prisma>=0.11.0,<1.0  # el proxy de LiteLLM lo importa al tratar errores de autenticación: sin él, 500 en vez de 401 (revisión 2-12-2026)
-# filelock>=4.3.0 cierra los avisos de pip-audit del 6-12-2026 (30 vulnerabilidades en 4.2.4; 4.2.12 solo cerraba uno);
-# litellm>=1.104 exige filelock<4 (incompatible), por eso litellm queda <1.104.
+# Proxy LLM (Grok + Gemini): opcional y fuera de la instalación principal.
+# litellm[proxy] y prisma se movieron a requirements-proxy.txt (16-12-2026): litellm[proxy]<=1.113 arrastra
+# orjson 3.13.0 con PYSEC-2026-4403..4406. La API habla con LiteLLM por HTTP (httpx), no importa litellm.
+# Para el proxy: pip install -r requirements-proxy.txt
+# filelock>=4.3.0 cierra los avisos de pip-audit del 6-12-2026 (30 vulnerabilidades en 4.2.4; 4.2.12 solo cerraba uno).
+# El proxy litellm<1.104 (en requirements-proxy.txt) es compatible con filelock>=4.
 filelock>=4.3.0
 # setuptools lo exige torch (>=77.0.3); >=84.1.0 cierra PYSEC-2025-49, PYSEC-2026-3447 y GHSA-xmj3-9gf7-h52w (pip-audit 6-12-2026).
 setuptools>=84.1.0

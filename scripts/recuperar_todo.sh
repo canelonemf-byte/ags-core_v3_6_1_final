@@ -76,6 +76,7 @@ venvs() {
   fi
   ensure_venv "$VENV" \
     "$REPO/requirements-dev.txt" "$REPO/requirements.txt" "$MATRIZ/requirements.txt" \
+    "$REPO/requirements-proxy.txt" \
     "$REPO/knowledge/hybrix/paquete/requirements-l5.txt" \
     -- backoff pytest-timeout
   ensure_venv "$NNC_VENV" \

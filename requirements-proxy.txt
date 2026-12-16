@@ -1,0 +1,7 @@
+# Proxy LiteLLM (:4000), opcional. Separado de requirements.txt el 16-12-2026.
+# Autoría: Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA. Licencia: MIT.
+# AVISO: litellm[proxy]<=1.113 instala orjson 3.13.0 (PYSEC-2026-4403..4406, sin versión corregida en PyPI a 16-12-2026).
+# litellm 1.114.0 [proxy] usa meteorjson en lugar de orjson, pero exige revisar compatibilidad (PENDIENTE DE VERIFICACIÓN).
+-r requirements.txt
+litellm[proxy]>=1.50,<1.104
+prisma>=0.11.0,<1.0  # el proxy de LiteLLM lo importa al tratar errores de autenticación: sin él, 500 en vez de 401 (revisión 2-12-2026)
