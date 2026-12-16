@@ -10,7 +10,7 @@
       "MIT",
       "CC-BY-4.0"
     ],
-    "ultima_verificacion": "2026-11-11 Europe/Madrid"
+    "ultima_verificacion": "2026-12-16 Europe/Madrid"
   },
   "objetivo": "Orquestar telemetría bio-digital (API) y documentar diseño de nodo Bio-Core; separar hipótesis/simulación/experimento",
   "datos_clave": [
@@ -27,7 +27,8 @@
     "ordenador_hibrido: 4 archivos con espacios renombrados snake_case e ingeridos (71 fragmentos nuevos en esos 4)",
     "hybrix_test_suite_local_tras_fixes: 3/3 OK (unittest)",
     "2026-11-09_gemini_meta_agent: integrado GeminiMetaAgent+PheromoneBus; modelo default gemini-4-argon (GEMINI_MODEL); interactions+output_text verificados; argon cuota pendiente",
-    "2026-11-11_l5_integrado_en_main: PheromoneBus+GeminiMetaAgent conectados a /predictions y /predictions/batch (BackgroundTasks); GET /api/v1/hybrix/l5/status; modelo default gemini-3.5-flash (override GEMINI_MODEL); estado API fuera del cwd (HYBRIX_DB_PATH / HYBRIX_DATA_DIR / ~/.local/share/hybrix); pydantic min_length/max_length; tests paquete 19/19 + CI 4/4"
+    "2026-11-11_l5_integrado_en_main: PheromoneBus+GeminiMetaAgent conectados a /predictions y /predictions/batch (BackgroundTasks); GET /api/v1/hybrix/l5/status; modelo default gemini-3.5-flash (override GEMINI_MODEL); estado API fuera del cwd (HYBRIX_DB_PATH / HYBRIX_DATA_DIR / ~/.local/share/hybrix); pydantic min_length/max_length; tests paquete 19/19 + CI 4/4",
+    "2026-12-16_verificacion: tests paquete 23 (test_suite 6, test_gemini_meta_agent 8, test_genai_fallback 4, test_l5_integracion 5) + CI 4 = 27 passed; API :8520 /health ok version 1.9.0 (sustituye la cifra 19/19 + 4/4)"
   ],
   "tareas": [
     "corregir ORCID en plantilla Zenodo o retirar id erróneo",
