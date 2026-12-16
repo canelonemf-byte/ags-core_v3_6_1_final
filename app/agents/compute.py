@@ -1,14 +1,9 @@
-""Agentes del dominio 'compute' para AGs-Core."""
+"""Agentes del dominio 'compute' para AGs-Core."""
 
 from __future__ import annotations
 
-try:
-    from app.agents.base_agent import BaseAgent
-    from app.agents.registry import register
-except ImportError:
-    # Respaldo si el modulo se ejecuta con app/agents/ en sys.path
-    from base_agent import BaseAgent
-    from registry import register
+from base_agent import BaseAgent  # app/ en sys.path, igual que el resto de app/agents/
+from registry import register
 
 
 @register
@@ -19,7 +14,7 @@ class DeveloperAgent(BaseAgent):
     domain = "compute"
     description = "Código reproducible"
     preferred_model = "gpt-primary"
-    fallback_models = ("claude-primary",)
+    fallback_models = ["claude-primary"]
 
     @property
     def system_prompt(self) -> str:
@@ -38,7 +33,7 @@ class ComputeAgent(BaseAgent):
     domain = "compute"
     description = "Planificación HPC"
     preferred_model = "gpt-primary"
-    fallback_models = ("claude-primary",)
+    fallback_models = ["claude-primary"]
 
     @property
     def system_prompt(self) -> str:
@@ -57,7 +52,7 @@ class StructuredDataAgent(BaseAgent):
     domain = "compute"
     description = "Análisis tabular"
     preferred_model = "gpt-primary"
-    fallback_models = ("gemini-primary",)
+    fallback_models = ["gemini-primary"]
 
     @property
     def system_prompt(self) -> str:
@@ -76,7 +71,7 @@ class TimeSeriesAgent(BaseAgent):
     domain = "compute"
     description = "Series temporales"
     preferred_model = "gpt-primary"
-    fallback_models = ("claude-primary",)
+    fallback_models = ["claude-primary"]
 
     @property
     def system_prompt(self) -> str:
@@ -95,7 +90,7 @@ class SymbolicMathAgent(BaseAgent):
     domain = "compute"
     description = "Matemática simbólica"
     preferred_model = "grok-primary"
-    fallback_models = ("claude-primary",)
+    fallback_models = ["claude-primary"]
 
     @property
     def system_prompt(self) -> str:
