@@ -217,6 +217,18 @@ def _append(collection: List[Dict[str, Any]], item: Dict[str, Any]) -> None:
         logger.warning("Límite MAX_RECORDS (%d) alcanzado. Se han purgado los %d registros más antiguos.", MAX_RECORDS, excess)
 
 
+VISOR_3D = Path(__file__).resolve().parent / "web" / "visor_3d.html"
+
+
+@app.get("/visor-3d", include_in_schema=False)
+def visor_3d():
+    """Visor 3D PBR adaptable (móvil/escritorio) de la cámara HYBRIX con estado en vivo."""
+    from fastapi.responses import HTMLResponse
+    if not VISOR_3D.exists():
+        raise HTTPException(404, "web/visor_3d.html no encontrado")
+    return HTMLResponse(VISOR_3D.read_text(encoding="utf-8"))
+
+
 @app.get("/health")
 def health() -> Dict[str, Any]:
     return {"status": "ok", "service": "hybrix", "version": app.version}

@@ -3,7 +3,8 @@ import secrets
 import httpx
 from fastapi import Depends, FastAPI, HTTPException, Request, Security
 from fastapi.security import APIKeyHeader
-from fastapi.responses import RedirectResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
+from pathlib import Path
 from pydantic import BaseModel, Field
 import agents  # noqa: F401
 from config import settings
@@ -83,11 +84,23 @@ async def root():
         "ucs": "http://127.0.0.1:8502",
         "docs": "/docs",
         "health": "/health",
+        "visor_3d": "/visor-3d",
     }
 
 @app.get("/ui", include_in_schema=False)
 async def unified_ui():
     return RedirectResponse("http://127.0.0.1:8501", status_code=302)
+
+VISOR_3D = Path(__file__).resolve().parents[1] / "web" / "visor_3d.html"
+
+
+@app.get("/visor-3d", include_in_schema=False, response_class=HTMLResponse)
+async def visor_3d():
+    """Visor 3D PBR adaptable (móvil/escritorio): constelación de agentes con datos en vivo de /health."""
+    if not VISOR_3D.exists():
+        raise HTTPException(404, "web/visor_3d.html no encontrado")
+    return HTMLResponse(VISOR_3D.read_text(encoding="utf-8"))
+
 
 @app.get("/health")
 async def health():

@@ -159,3 +159,34 @@ with tab_status:
             st.dataframe(memories, use_container_width=True)
     except ApiError as e:
         st.error(str(e))
+
+
+# --- Visor 3D PBR adaptable (kit multiescala; Lázaro López Paz, con asistencia de IA; MIT) ---
+def visor_3d_html(extra: dict) -> str:
+    """Devuelve web/visor_3d.html con la configuración embebida actualizada (datos reales)."""
+    import json as _json, re as _re
+    ruta = Path(__file__).resolve().parents[1] / "web" / "visor_3d.html"
+    html = ruta.read_text(encoding="utf-8")
+    fin = "<" + "/script>"
+    m = _re.search(r'<script type="application/json" id="visor-config">(.*?)' + fin, html, _re.S)
+    cfg = _json.loads(m.group(1))
+    cfg.update(extra)
+    js = _json.dumps(cfg, ensure_ascii=False).replace("<" + "/", "<" + "\\/")
+    return html[:m.start(1)] + js + html[m.end(1):]
+
+
+with st.expander("🧊 Visor 3D · constelación de agentes AGs-Core", expanded=False):
+    try:
+        _salud = requests.get(f"{API_URL}/health", timeout=5).json()
+    except Exception as _exc:  # sin inventar estado
+        _salud = None
+        st.warning(f"API no disponible para el visor 3D: {type(_exc).__name__}")
+    _n = int((_salud or {}).get("agents", 0) or 0)
+    import streamlit.components.v1 as _components
+    _components.html(visor_3d_html({
+        "fuente_vivo": "",
+        "datos": {"numero_agentes": _n},
+        "metricas": [{"etiqueta": "Agentes registrados (en vivo)", "valor": str(_n) if _salud else "NO_CONFIRMADO",
+                      "evidencia": "HECHO" if _salud else "NO_CONFIRMADO"}],
+    }), height=520, scrolling=False)
+    st.caption(f"Pantalla completa: {API_URL}/visor-3d")

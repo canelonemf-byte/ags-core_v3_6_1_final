@@ -1,0 +1,24 @@
+{
+  "modo_duplicados": "avisar",
+  "prohibidos_heredados": [
+    "knowledge/fusi-n-carpeta/results/.install.log",
+    "knowledge/fusi-n-carpeta/results/run.log",
+    "knowledge/fusi-n-carpeta/results/train_lowmem.log",
+    "knowledge/hybrix/drive/hybrix_events_sample.log",
+    "knowledge/hybrix/paquete/hybrix_events_sample.log",
+    "knowledge/omniscience/C-VIB-004/out/A.log",
+    "knowledge/omniscience/C-VIB-004/out/B.log",
+    "knowledge/omniscience/C-VIB-004/out/C2.log",
+    "knowledge/omniscience/C-VIB-004/out/CA.log",
+    "knowledge/omniscience/C-VIB-004/out/REP.log",
+    "knowledge/omniscience/C-VIB-004/out/eval.log",
+    "knowledge/omniscience/C-VIB-004/out/out_run_all.log",
+    "knowledge/omniscience/C-VIB-005/out/B.log",
+    "knowledge/omniscience/C-VIB-005/out/CA.log",
+    "knowledge/omniscience/C-VIB-005/out/V099.log",
+    "knowledge/omniscience/C-VIB-005/out/V101.log",
+    "knowledge/omniscience/C-VIB-005/out/eval.log",
+    "knowledge/omniscience/C-VIB-005/out_run_all.log"
+  ],
+  "csv_parametros": "multiescala/parametros_simbolicos.csv"
+}
