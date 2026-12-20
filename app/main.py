@@ -1,11 +1,12 @@
+import re
 import uuid
 import secrets
 import httpx
-from fastapi import Depends, FastAPI, HTTPException, Request, Security
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Security
 from fastapi.security import APIKeyHeader
 from fastapi.responses import HTMLResponse, RedirectResponse
 from pathlib import Path
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 import agents  # noqa: F401
 from config import settings
 from registry import all_agents, get_agent, agents_by_domain
@@ -25,21 +26,42 @@ class TrainRequest(BaseModel):
     steps: int = Field(default=40, ge=1, le=200)
     text: str = Field(default="", max_length=200000)
 
+_REQ_ID_RE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
+
+def _non_blank(v: str) -> str:
+    s = v.strip()
+    if not s:
+        raise ValueError("el campo no puede estar vacío ni contener solo espacios")
+    return s
+
 class SupervisorTask(BaseModel):
     task: str = Field(min_length=1, max_length=5000)
     projects: list[str] | None = Field(default=None, max_length=100)
     kinds: list[str] | None = Field(default=None, max_length=10)
     run_now: bool = False
 
+    @field_validator("task")
+    @classmethod
+    def _v_task(cls, v: str) -> str:
+        return _non_blank(v)
+
 class TaskRequest(BaseModel):
     task: str = Field(min_length=1, max_length=20000)
     context: dict | None = None
 
+    @field_validator("task")
+    @classmethod
+    def _v_task(cls, v: str) -> str:
+        return _non_blank(v)
+
 @app.middleware("http")
 async def request_id_middleware(request: Request, call_next):
-    rid = request.headers.get("X-Request-ID") or str(uuid.uuid4())
+    raw_rid = (request.headers.get("X-Request-ID") or "").strip()
+    rid = raw_rid if _REQ_ID_RE.fullmatch(raw_rid) else str(uuid.uuid4())
     response = await call_next(request)
     response.headers["X-Request-ID"] = rid
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
     return response
 
 # Esquema de seguridad declarado en OpenAPI (auditoría REA M08). auto_error=False:
@@ -51,7 +73,7 @@ LOCAL_HOSTS = {"127.0.0.1", "::1", "localhost"}
 def auth(x_api_key: str | None):
     if not settings.AGS_API_KEY:
         raise HTTPException(503, "AGS_API_KEY no configurada")
-    if x_api_key != settings.AGS_API_KEY:
+    if not x_api_key or not secrets.compare_digest(x_api_key, settings.AGS_API_KEY):
         raise HTTPException(401, "API key invalida")
 
 def require_read_access(request: Request, x_api_key: str | None = Security(api_key_header)) -> None:
@@ -180,14 +202,14 @@ def list_projects():
             "tools": p.get("tools", []), "license": p.get("license"), "files": p.get("files")} for p in ps]}
 
 @app.get("/projects/{pid}/search")
-def project_search(pid: str, q: str, k: int = 4, x_api_key: str | None = Security(api_key_header)):
+def project_search(pid: str, q: str = Query(min_length=1, max_length=500), k: int = 4, x_api_key: str | None = Security(api_key_header)):
     auth(x_api_key)
     if pid not in {p["id"] for p in load_manifest()["projects"]}:
         raise HTTPException(404, f"Proyecto {pid} no existe")
     return {"project": pid, "results": get_index().search(pid, q, max(1, min(k, 20)))}
 
 @app.get("/projects/search")
-def projects_search(q: str, k: int = 3, x_api_key: str | None = Security(api_key_header)):
+def projects_search(q: str = Query(min_length=1, max_length=500), k: int = 3, x_api_key: str | None = Security(api_key_header)):
     auth(x_api_key)
     results = []
     per_project = max(1, min(k, 10))
@@ -241,6 +263,11 @@ class MemoryNote(BaseModel):
     importance_score: float = Field(default=0.6, ge=0.0, le=1.0)
     pinned: bool = False
 
+    @field_validator("subject", "fact_contents")
+    @classmethod
+    def _v_text(cls, v: str) -> str:
+        return _non_blank(v)
+
 class IngestRequest(BaseModel):
     action: str = "ADD"
     memory_note: MemoryNote
@@ -248,6 +275,11 @@ class IngestRequest(BaseModel):
 class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=5000)
     top_k: int = Field(default=5, ge=1, le=50)
+
+    @field_validator("message")
+    @classmethod
+    def _v_msg(cls, v: str) -> str:
+        return _non_blank(v)
 
 @app.post("/ingest", status_code=201)
 def ingest(req: IngestRequest, x_api_key: str | None = Security(api_key_header)):

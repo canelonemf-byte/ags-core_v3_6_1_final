@@ -35,6 +35,8 @@ def _tau(importance: float, access_count: int) -> float:
 def calculate_decay(importance: float, access_count: int, age_days: float,
                     *, pinned: bool = False) -> float:
     """Retención S de una memoria (1 = recién usada, 0 = olvidada)."""
+    if not (math.isfinite(importance) and math.isfinite(age_days)):
+        raise ValueError("importance y age_days deben ser finitos")
     if pinned:
         return 1.0
     return math.exp(-max(age_days, 0.0) / _tau(importance, access_count))
@@ -44,6 +46,10 @@ def days_until_forgotten(importance: float, access_count: int, *,
                          pinned: bool = False,
                          threshold: float = FORGET_THRESHOLD) -> float:
     """Días sin acceso hasta que S < umbral (solución cerrada de S = umbral)."""
+    if not math.isfinite(importance):
+        raise ValueError("importance debe ser finito")
+    if not (math.isfinite(threshold) and 0.0 < threshold < 1.0):
+        raise ValueError("threshold debe estar en el intervalo abierto (0, 1)")
     if pinned:
         return math.inf
     return _tau(importance, access_count) * math.log(1 / threshold)
