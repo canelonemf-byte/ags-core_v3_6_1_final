@@ -1,3 +1,5 @@
+import csv
+import io
 import os
 import json
 import logging
@@ -12,7 +14,7 @@ from typing import Any, Dict, List, Optional
 from fastapi import BackgroundTasks, Depends, FastAPI, HTTPException, Query, Request, Security
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.security import APIKeyHeader
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 # Capa L5 (meta-gobernanza): bus de feromonas + GeminiMetaAgent. Si faltan los módulos, la API sigue igual.
 try:
@@ -73,11 +75,20 @@ def require_read_access(request: Request, key: Optional[str] = Security(api_key_
 
 
 class TelemetryData(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
     trial_id: int = Field(..., ge=0)
     node_id: str = Field(..., min_length=1, max_length=64)
     timestamp: Optional[str] = None
     viability: float = Field(..., ge=0.0, le=1.0)
     active_electrodes: int = Field(..., ge=0, le=32)
+
+    @field_validator("node_id")
+    @classmethod
+    def check_node_id(cls, v: str) -> str:
+        s = v.strip()
+        if not s:
+            raise ValueError("node_id no puede estar vacío ni contener solo espacios")
+        return s
 
     @field_validator("timestamp")
     @classmethod
@@ -96,12 +107,21 @@ class TelemetryBatch(BaseModel):
 
 
 class PredictionData(BaseModel):
+    model_config = ConfigDict(allow_inf_nan=False)
     trial_id: int = Field(..., ge=0)
     node_id: str = Field(..., min_length=1, max_length=64)
     timestamp: Optional[str] = None
     label: int = Field(..., ge=0, le=1)
     prediction: int = Field(..., ge=0, le=1)
     probability: float = Field(..., ge=0.0, le=1.0)
+
+    @field_validator("node_id")
+    @classmethod
+    def check_node_id(cls, v: str) -> str:
+        s = v.strip()
+        if not s:
+            raise ValueError("node_id no puede estar vacío ni contener solo espacios")
+        return s
 
     @field_validator("timestamp")
     @classmethod
@@ -196,15 +216,32 @@ app.add_middleware(
 )
 
 
-def _trigger_auto_export(trial_id: int, viability: float):
-    auto_dir = Path("/workspace/scratch/auto_exports")
+@app.middleware("http")
+async def security_headers_middleware(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "no-referrer")
+    return response
+
+
+def _trigger_auto_export(trial_id: int, viability: float) -> str:
+    auto_dir = Path(os.getenv("HYBRIX_AUTO_EXPORT_DIR", str(DB_PATH.parent / "auto_exports")))
     auto_dir.mkdir(parents=True, exist_ok=True)
-    filename = f"critical_export_trial_{trial_id}_{datetime.now().strftime('%Y%m%d_%H%M%S')}.csv"
+    filename = f"critical_export_trial_{trial_id}_{datetime.now(timezone.utc).strftime('%Y%m%d_%H%M%S')}.csv"
     target_path = auto_dir / filename
-    lines = ["trial_id,telemetry_node_id,telemetry_timestamp,telemetry_received_at,viability,active_electrodes,prediction_node_id,prediction_timestamp,prediction_received_at,label,prediction,probability"]
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow([
+        "trial_id", "telemetry_node_id", "telemetry_timestamp", "telemetry_received_at",
+        "viability", "active_electrodes", "prediction_node_id", "prediction_timestamp",
+        "prediction_received_at", "label", "prediction", "probability",
+    ])
     for item in app.state.db["telemetry"]:
-        lines.append(f"{item['trial_id']},{item['node_id']},{item.get('timestamp','')},{item.get('received_at','')},{item['viability']},{item['active_electrodes']},,,,,,")
-    target_path.write_text("\n".join(lines), encoding="utf-8")
+        writer.writerow([
+            item["trial_id"], item["node_id"], item.get("timestamp", ""), item.get("received_at", ""),
+            item["viability"], item["active_electrodes"], "", "", "", "", "", "",
+        ])
+    target_path.write_text(buf.getvalue(), encoding="utf-8")
     logger.warning("[AUTO-EXPORT] Exportacion preventiva generada en %s tras alerta de viabilidad (%f)", target_path, viability)
     return str(target_path)
 
@@ -278,11 +315,25 @@ def post_telemetry_batch(batch: TelemetryBatch) -> Dict[str, Any]:
         record["timestamp"] = record["timestamp"] or now
         record["received_at"] = now
         records.append(record)
+    critical_items = []
+    auto_export_file = ""
     with _lock:
         for record in records:
             _append(app.state.db["telemetry"], record)
+            if record["viability"] < 0.70:
+                critical_items.append({"trial_id": record["trial_id"], "node_id": record["node_id"], "viability": record["viability"]})
         _guardar_estado(app.state.db)
-    return {"status": "success", "inserted": len(records)}
+        if critical_items:
+            worst = min(critical_items, key=lambda x: x["viability"])
+            logger.error("[ALERTA BIOLOGICA CRITICA] Batch con %d lecturas de viabilidad baja (mín %.2f en trial_id=%d).",
+                         len(critical_items), worst["viability"], worst["trial_id"])
+            auto_export_file = _trigger_auto_export(worst["trial_id"], worst["viability"])
+    res: Dict[str, Any] = {"status": "success", "inserted": len(records)}
+    if critical_items:
+        res["alert"] = "CRITICAL_LOW_VIABILITY"
+        res["critical_alerts"] = critical_items
+        res["auto_export_file"] = auto_export_file
+    return res
 
 
 @app.post("/api/v1/hybrix/predictions", status_code=201, dependencies=[Depends(require_api_key)])
