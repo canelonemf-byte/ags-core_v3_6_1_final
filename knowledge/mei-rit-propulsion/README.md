@@ -2,7 +2,7 @@
 
 Esta carpeta ya no contiene una copia del proyecto **mei-rit-propulsion**.
 
-**Criterio:** el 27 de noviembre de 2026 Lázaro López Paz decidió mantener las restricciones de licencia o de patente de los repositorios del grupo C. Este monorepo se publica bajo MIT; no debe republicar aquí textos con derechos reservados, licencia no comercial o borradores de patente. El proyecto sigue existiendo en su repositorio propio, con su LICENSE intacta.
+**Criterio:** el 27 de noviembre de 2026 Lázaro López Paz decidió mantener las restricciones propias de licencia o propiedad industrial en los repositorios canónicos del grupo C. Este monorepo se publica bajo MIT; para evitar cualquier conflicto de licencia, no republica aquí copias de esos textos (ni licencias propietarias, ni no comerciales, ni borradores de propiedad industrial). El proyecto sigue existiendo en su repositorio propio, con su LICENSE intacta.
 
 - Repositorio canónico: https://github.com/canelonemf-byte/mei-rit-propulsion
 - No se ha cambiado la LICENSE de ese repositorio.

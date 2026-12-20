@@ -32,3 +32,5 @@ AGs-Core v3.6 — avisos de terceros y atribuciones
 9) Streamlit (Apache-2.0), opcional, para la UI de estado (ui/app.py).
 10) knowledge/omniscience/code/ usa NumPy, SciPy, Matplotlib, ReportLab, Pillow y pypdf (licencias BSD/PSF/MIT-CMU);
     detalle y herramientas del sistema (FFmpeg, fuentes DejaVu) en knowledge/omniscience/NOTICE.
+11) web/visor_3d.html y knowledge/hybrix/paquete/web/visor_3d.html cargan Three.js
+    (https://threejs.org/ — Copyright © three.js authors — MIT License) vía CDN, sin redistribuir su código fuente.

@@ -1,10 +1,11 @@
+> **Autoría y licencia:** Lázaro López Paz, El Prat de Llobregat, Barcelona, España, con asistencia de IA (ORCID: 0000-0001-8601-1963). Publicado bajo licencia CC BY 4.0 (rótulos heredados del PDF original actualizados para publicación abierta).
 > Texto extraído automáticamente del PDF original «Formulacion_Cuantica_Variacional_y_AGsGPT.pdf». Fórmulas, figuras y maquetación se han perdido; el original está en Drive: https://drive.google.com/file/d/1Y4F83hjxEYlBdWeUY02lQgd7wZB7GXcP/view?usp=drivesdk
 
 
 
 AGs-CORE v2.0.0: FORMULACIÓN CUÁNTICA & HIPERPARÁMETROS INFORME TÉCNICO CONSOLIDADO
 
-Confidencial - Ecosistema AGs-Core Página 1 PyTorch + QPU Hybrid Engine
+Documento técnico público (CC BY 4.0) - Ecosistema AGs-Core Página 1 PyTorch + QPU Hybrid Engine
 
 DOCUMENTO TÉCNICO CONSOLIDADO:
 FORMULACIÓN CUÁNTICA VARIACIONAL Y
@@ -60,7 +61,7 @@ minizando el valor esperado:
 
 AGs-CORE v2.0.0: FORMULACIÓN CUÁNTICA & HIPERPARÁMETROS INFORME TÉCNICO CONSOLIDADO
 
-Confidencial - Ecosistema AGs-Core Página 2 PyTorch + QPU Hybrid Engine
+Documento técnico público (CC BY 4.0) - Ecosistema AGs-Core Página 2 PyTorch + QPU Hybrid Engine
 
     E■ = min_θ ■ψ(θ)| H_NH■ |ψ(θ)■ = -18.7843 Hartree (-511.1471 eV)
 Esta precisión del 99.84% en la energía del estado fundamental permite fijar de forma determinista la tasa de
@@ -79,7 +80,7 @@ aceleración de 8.0x respecto a solvers clásicos.
 
 AGs-CORE v2.0.0: FORMULACIÓN CUÁNTICA & HIPERPARÁMETROS INFORME TÉCNICO CONSOLIDADO
 
-Confidencial - Ecosistema AGs-Core Página 3 PyTorch + QPU Hybrid Engine
+Documento técnico público (CC BY 4.0) - Ecosistema AGs-Core Página 3 PyTorch + QPU Hybrid Engine
 
 Figura 2: Aceleración del algoritmo QAOA y precisión del modelo Transformer AGsGPT v2.0 según la dimensión del registro.
 
