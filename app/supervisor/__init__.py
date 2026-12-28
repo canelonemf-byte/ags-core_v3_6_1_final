@@ -1,5 +1,65 @@
 from .queue import TaskQueue
 from .supervisor import Supervisor, get_supervisor, reset_supervisor
 from . import checks
+from .task_state import (
+    ALLOWED_TRANSITIONS,
+    StateTransitionError,
+    StructuredTaskState,
+    TaskStateRegistry,
+    TaskStatus,
+    TransitionRecord,
+)
+from .memory_guard import (
+    ApplicabilityBoundary,
+    BoundedMemoryRecord,
+    BoundedMemoryStore,
+    ExecutionOutcome,
+    MemoryLastPlaceOrchestrator,
+    RetrievalReport,
+)
+from .composition_security import (
+    Capability,
+    ComponentKind,
+    CompositionAuditReport,
+    CompositionFinding,
+    CompositionSecurityGuard,
+    GGUFFinding,
+    GGUFValidationResult,
+    HarnessComponent,
+    TrustLevel,
+    validate_chat_template,
+    validate_modelfile,
+    verify_artifact_sha256,
+)
 
-__all__ = ["TaskQueue", "Supervisor", "get_supervisor", "reset_supervisor", "checks"]
+__all__ = [
+    "TaskQueue",
+    "Supervisor",
+    "get_supervisor",
+    "reset_supervisor",
+    "checks",
+    "TaskStatus",
+    "ALLOWED_TRANSITIONS",
+    "StateTransitionError",
+    "TransitionRecord",
+    "StructuredTaskState",
+    "TaskStateRegistry",
+    "ApplicabilityBoundary",
+    "BoundedMemoryRecord",
+    "BoundedMemoryStore",
+    "RetrievalReport",
+    "ExecutionOutcome",
+    "MemoryLastPlaceOrchestrator",
+    "ComponentKind",
+    "TrustLevel",
+    "Capability",
+    "HarnessComponent",
+    "CompositionFinding",
+    "CompositionAuditReport",
+    "CompositionSecurityGuard",
+    "GGUFFinding",
+    "GGUFValidationResult",
+    "validate_chat_template",
+    "validate_modelfile",
+    "verify_artifact_sha256",
+]
