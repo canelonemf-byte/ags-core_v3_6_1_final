@@ -18,7 +18,7 @@ pyyaml>=6
 # orjson 3.13.0 con PYSEC-2026-4403..4406. La API habla con LiteLLM por HTTP (httpx), no importa litellm.
 # Para el proxy: pip install -r requirements-proxy.txt
 # filelock>=4.3.0 cierra los avisos de pip-audit del 6-12-2026 (30 vulnerabilidades en 4.2.4; 4.2.12 solo cerraba uno).
-# El proxy litellm<1.104 (en requirements-proxy.txt) es compatible con filelock>=4.
+# El proxy litellm>=1.114,<1.117 (en requirements-proxy.txt) es compatible con filelock>=4.
 filelock>=4.3.0
 # setuptools lo exige torch (>=77.0.3); >=84.1.0 cierra PYSEC-2025-49, PYSEC-2026-3447 y GHSA-xmj3-9gf7-h52w (pip-audit 6-12-2026).
 setuptools>=84.1.0
